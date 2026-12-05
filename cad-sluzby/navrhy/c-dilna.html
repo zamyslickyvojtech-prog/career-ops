@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návrh C: dílna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE loud, workshop-direct, for owners of small machine shops
+   IDEA machine safety yellow and black: a machine nameplate and a shop-floor sign
+   PICTURE a big machined gear set turning slowly, cropped by the edge of a yellow field
+   COLOUR safety yellow #ffd21f, black, steel greys; dark = same at night, yellow stays
+   TYPE Oswald 700 (stencil/nameplate feel) + Work Sans
+   LAYOUT yellow hero field with headline over gear crop; then black band; portfolio as a sideways scroller */
+:root{color-scheme:light dark;--y:#ffd21f;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#0d0d0d,#f4f4f2);--mute:light-dark(#4f4f4f,#a8a8a2);--line:light-dark(#0d0d0d,#3a3a37);--soft:light-dark(#f3f2ee,#181816);--m1:#f5f5f3;--m2:#a9adb3;--m3:#3d4148;--ln:var(--ink);--tx:var(--ink);--ac:#d61f1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transform:none;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,92px)}
+h2{font-size:clamp(32px,4.4vw,56px);margin-bottom:18px}
+h3{font-size:24px;font-weight:500}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+header{position:sticky;top:0;z-index:9;background:#0d0d0d;color:#f4f4f2;padding:10px max(5vw,16px)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+.brand{font:700 22px Oswald,sans-serif;text-decoration:none;margin-right:auto}
+.brand span{background:var(--y);color:#0d0d0d;padding:0 6px;margin-right:6px}
+.nav a.l{text-decoration:none;padding:8px 0;color:#cfcfca}
+.nav a.l:hover{color:var(--y)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:#0d0d0d;color:var(--y);border:2px solid #0d0d0d;font:700 18px Oswald,sans-serif;text-decoration:none;cursor:pointer}
+.btn.y{background:var(--y);color:#0d0d0d;border-color:var(--y)}
+.btn.o{background:transparent;color:#0d0d0d}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hero{background:var(--y);color:#0d0d0d;position:relative;overflow:hidden;--m1:#fff6c9;--m2:#c9a800;--m3:#3a3000}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;padding:clamp(36px,6vw,90px) max(5vw,16px)}
+.hero p.l{font-size:20px;max-width:46ch;margin:20px 0 28px;font-weight:500}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.gears{position:relative;aspect-ratio:1;max-height:520px;margin-right:-8vw}
+.gears .g{position:absolute}
+.gears .g1{inset:0 0 18% 12%;animation:spin 40s linear infinite}
+.gears .g2{width:48%;height:48%;left:-6%;bottom:-2%;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gears svg>ellipse{display:none}
+@media(prefers-reduced-motion:reduce){.gears .g{animation:none}html{scroll-behavior:auto}}
+.tape{height:14px;background:repeating-linear-gradient(-45deg,#0d0d0d 0 14px,var(--y) 14px 28px)}
+.plate{background:#0d0d0d;color:#f4f4f2}
+.plate .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.plate div.c{padding:26px 24px;border-left:1px solid #333}
+.plate div.c:first-child{border-left:0}
+.plate b{display:block;font:700 40px Oswald,sans-serif;color:var(--y);white-space:nowrap}
+.plate span{color:#bdbdb7;font-size:15px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line);border-left:2px solid var(--line)}
+.svc article{border-right:2px solid var(--line);border-bottom:2px solid var(--line);padding:22px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px}
+.svc .ph{height:130px}
+.svc p{color:var(--mute);font-size:16px;margin:0}
+.svc .f{font:500 15px Oswald,sans-serif;letter-spacing:.02em}
+.svc article:hover{background:var(--y);color:#0d0d0d}
+.svc article:hover p{color:#0d0d0d}
+.rail-h{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.rail-h h2{margin:0}
+.arr{display:flex;gap:8px}
+.arr button{width:52px;height:52px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 22px Oswald,sans-serif;cursor:pointer}
+.arr button:hover{background:var(--y);color:#0d0d0d;border-color:var(--y)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.rail article{flex:0 0 min(420px,82%);scroll-snap-align:start;background:var(--soft);border:2px solid var(--line)}
+.rail .ph{aspect-ratio:16/10;padding:12px;border-bottom:2px solid var(--line);position:relative}
+.rail .bt{position:absolute;top:10px;right:10px;display:flex}
+.rail .bt button{min-height:34px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:500 14px Oswald,sans-serif;cursor:pointer}
+.rail .bt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rail .t{padding:16px 18px}
+.rail small{font:500 15px Oswald,sans-serif;color:var(--ac)}
+.rail p{color:var(--mute);font-size:15px;margin:4px 0 0}
+.line{--m1:var(--soft);--m2:var(--soft);--m3:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.fac{border-top:2px solid var(--line)}
+.fac div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}
+.fac b{font-weight:600}
+.fac span{color:var(--mute);text-align:right}
+.cta{background:var(--y);color:#0d0d0d}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+input,textarea,select{width:100%;font:16px "Work Sans",sans-serif;padding:12px;border:2px solid #0d0d0d;background:#fff;color:#0d0d0d;border-radius:0}
+textarea{min-height:120px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.msg{display:none;background:#0d0d0d;color:var(--y);padding:10px 14px}
+.msg.on{display:block}
+.cta dl dt{font-size:14px}
+.cta dl dd{margin:0 0 14px;font:700 26px Oswald,sans-serif;overflow-wrap:anywhere}
+footer{background:#0d0d0d;color:#bdbdb7;padding:22px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media(max-width:900px){.hero .wrap,.price,.cta .wrap{grid-template-columns:minmax(0,1fr)}.gears{max-height:340px;margin:0 -10vw 0 auto;width:80%}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.plate .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.plate div.c:nth-child(3){border-left:0}}
+@media(max-width:600px){.nav a.l{display:none}.svc,.r2{grid-template-columns:minmax(0,1fr)}.plate b{font-size:30px}.plate div.c{padding:18px 14px}}
+</style>
+</head>
+<body>
+<header><nav class="nav wrap" aria-label="Menu">
+  <a class="brand" href="#top"><span>3D</span><span class="js-name" style="background:none;color:inherit;padding:0">Jméno Příjmení</span></a>
+  <a class="l" href="#sluzby">Služby</a><a class="l" href="#prace">Práce</a><a class="l" href="#cena">Cena</a>
+  <a class="btn y" href="#kontakt" style="min-height:42px">Poslat výkres</a>
+</nav></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Máte papírový výkres nebo jen starý díl? Udělám z toho model a výkres pro výrobu</h1>
+      <p class="l">Pro dílny, kovovýroby a CNC. STEP pro programování, DXF pro laser, výkres podle norem. Cenu víte do 24 hodin.</p>
+      <div class="ctas"><a class="btn" href="#kontakt">Poslat výkres k nacenění</a><a class="btn o" href="#prace">Ukázky</a></div>
+    </div>
+    <div class="gears" aria-hidden="true">
+      <div class="g g1" data-ph="gear" data-seed="14"></div>
+      <div class="g g2" data-ph="gear" data-seed="5"></div>
+    </div>
+  </div>
+  <div class="tape"></div>
+</section>
+
+<section class="plate" aria-label="Základní údaje">
+  <div class="wrap">
+    <div class="c"><b>24 h</b><span>cenová nabídka</span></div>
+    <div class="c"><b>2–5 dní</b><span>běžný díl hotový</span></div>
+    <div class="c"><b>Pevná cena</b><span>známá předem</span></div>
+    <div class="c"><b>NDA</b><span>výkresy zůstanou vaše</span></div>
+  </div>
+</section>
+
+<section class="band" id="sluzby"><div class="wrap">
+  <h2>S čím vám pomůžu</h2>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band" id="prace" style="background:var(--soft);border-block:2px solid var(--line)"><div class="wrap">
+  <div class="rail-h"><h2>Ukázky práce</h2><div class="arr"><button type="button" id="prev" aria-label="Předchozí">←</button><button type="button" id="next" aria-label="Další">→</button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Ukázky práce, posun šipkami"></div>
+  <p class="note">Ukázkové předlohy, které nahradí rendery vlastních cvičných dílů. Přepínačem nahoře zobrazíte výkres nebo model.</p>
+</div></section>
+
+<section class="band" id="cena"><div class="wrap price">
+  <div>
+    <h2>Jak se počítá cena</h2>
+    <p>Neplatíte hodiny, ale hotovou zakázku. Cenu dostanete předem a už se nemění, pokud se nezmění zadání.</p>
+    <p style="color:var(--mute)">Cenu nejvíc ovlivní tyhle věci. Čím víc z nich znáte, tím přesnější nabídka.</p>
+  </div>
+  <div class="fac">
+    <div><b>Složitost dílu</b><span>počet prvků, tvarové plochy</span></div>
+    <div><b>Kvalita podkladů</b><span>čitelný výkres, nebo jen vzorek</span></div>
+    <div><b>Rozsah výkresů</b><span>jen model, nebo i výrobní výkres</span></div>
+    <div><b>Počet dílů</b><span>série podobných dílů vychází levněji</span></div>
+    <div><b>Termín</b><span>expres je možný za příplatek</span></div>
+  </div>
+</div></section>
+
+<section class="band cta" id="kontakt"><div class="wrap">
+  <div>
+    <h2>Pošlete výkres, cenu máte do 24 hodin</h2>
+    <form id="f" novalidate>
+      <div class="r2"><div><label for="f-n">Jméno a firma</label><input id="f-n" autocomplete="name"></div><div><label for="f-m">E-mail</label><input id="f-m" type="email" autocomplete="email"></div></div>
+      <div><label for="f-t">Co potřebujete</label><select id="f-t"><option>Digitalizace výkresu</option><option>Díl podle vzoru</option><option>Plechový díl</option><option>Svařenec / rám</option><option>Výkresy z modelu</option><option>Něco jiného</option></select></div>
+      <div><label for="f-x">Popis</label><textarea id="f-x" placeholder="Např. 8 starých výkresů hřídelí, potřebuji STEP a PDF."></textarea></div>
+      <div><button class="btn" type="submit">Připravit e-mail</button></div>
+      <p class="msg" id="f-o" role="status"></p>
+    </form>
+  </div>
+  <div>
+    <h3 style="margin-bottom:16px">Přímý kontakt</h3>
+    <dl><dt>E-mail</dt><dd class="js-mail">vas@email.cz</dd><dt>Telefon</dt><dd class="js-phone">+420 000 000 000</dd><dt>Oblast</dt><dd class="js-region">Plzeňsko a Ústecko</dd></dl>
+    <p>Díl můžete předat i osobně, změřím ho sám.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span class="js-name">Jméno Příjmení</span><span>3D modely a výrobní výkresy</span></div></footer>
+
+<script src="ph.js"></script>
+<script>
+{
+  const CONFIG = { jmeno: "Jméno Příjmení", email: "vas@email.cz", telefon: "+420 000 000 000", oblast: "Plzeňsko a Ústecko" };
+  const SLUZBY = [
+    ["Digitalizace výkresů", "Starý papírový výkres na 3D model a nový výkres podle norem.", "STEP · PDF · DWG", "shaft-3d", 3],
+    ["Díl podle vzoru", "Díl bez dokumentace změřím, vymodeluji a připravím pro výrobu.", "STEP · PDF", "gear", 8],
+    ["Plechové díly", "Rozvin pro laser, výkres ohybů, model.", "DXF · STEP · PDF", "bracket", 2],
+    ["Svařence a rámy", "Značky svarů, kusovník a řezné délky profilů.", "PDF · STEP", "bracket", 11],
+    ["Výkresy z modelu", "Tolerance, drsnosti, řezy a kusovník k vašemu modelu.", "PDF · DWG", "shaft-draw", 5],
+    ["STL na STEP", "Síť ze skenu nebo tisku na čistý model.", "STEP", "flange", 9]
+  ];
+  const PRACE = [
+    ["Digitalizace", "Stupňovitá hřídel", "Ruční výkres na model a výkres s tolerancemi.", "shaft", 12],
+    ["Díl podle vzoru", "Ozubené kolo", "Změřeno ze vzorku, výkres pro výrobu.", "gear", 3],
+    ["Plech", "Kotevní úhelník", "Plech 3 mm, rozvin DXF pro laser.", "bracket", 7],
+    ["Digitalizace", "Příruba s nákružkem", "Starý výkres převedený do STEP.", "flange", 21],
+    ["Výkresy", "Hřídel převodovky", "Výrobní výkres k dodanému modelu.", "shaft", 31],
+    ["Díl podle vzoru", "Řetězové kolo", "Náhradní díl ke staršímu stroji.", "gear", 17]
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const $ = id => document.getElementById(id);
+  [["js-name", "jmeno"], ["js-mail", "email"], ["js-phone", "telefon"], ["js-region", "oblast"]].forEach(([c, k]) => document.querySelectorAll("." + c).forEach(e => e.textContent = CONFIG[k]));
+
+  $("svc").innerHTML = SLUZBY.map(([n, p, f, ph, s]) => `<article><div class="ph">${PH.svg(ph, s)}</div><h3>${esc(n)}</h3><p>${esc(p)}</p><div class="f">${esc(f)}</div></article>`).join("");
+
+  const pic = (ph, s, mode) => PH.svg(ph === "shaft" ? (mode === "v" ? "shaft-draw" : "shaft-3d") : ph, s);
+  $("rail").innerHTML = PRACE.map(([k, n, p, ph, s], i) => `<article data-i="${i}">
+      <div class="ph"><div class="pic" style="height:100%">${pic(ph, s, "m")}</div>
+        <div class="bt" role="group" aria-label="Zobrazení"><button type="button" data-v="v" aria-pressed="false">Výkres</button><button type="button" data-v="m" aria-pressed="true">Model</button></div></div>
+      <div class="t"><small>${esc(k)}</small><h3>${esc(n)}</h3><p>${esc(p)}</p></div></article>`).join("");
+  $("rail").addEventListener("click", e => {
+    const b = e.target.closest(".bt button"); if (!b) return;
+    const art = b.closest("article"), [, , , ph, s] = PRACE[+art.dataset.i], pc = art.querySelector(".pic");
+    pc.innerHTML = pic(ph, s, b.dataset.v); pc.classList.toggle("line", b.dataset.v === "v");
+    art.querySelectorAll(".bt button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  });
+  const step = d => { const r = $("rail"), w = r.querySelector("article").offsetWidth + 18; r.scrollBy({ left: d * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  $("prev").addEventListener("click", () => step(-1)); $("next").addEventListener("click", () => step(1));
+  $("rail").addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } if (e.key === "ArrowRight") { e.preventDefault(); step(1); } });
+
+  $("f").addEventListener("submit", e => {
+    e.preventDefault(); const v = id => $(id).value.trim(), o = $("f-o"); o.classList.add("on");
+    if (!v("f-n") || !v("f-m")) { o.textContent = "Vyplňte prosím jméno a e-mail."; return; }
+    o.textContent = `Otevírám e-mail. Přiložte výkresy. Pokud se nic neotevřelo, napište na ${CONFIG.email}.`;
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Poptávka: " + v("f-t"))}&body=${encodeURIComponent(v("f-x") + "\n\n" + v("f-n") + "\n" + v("f-m"))}`;
+  });
+}
+</script>
+</body>
+</html>

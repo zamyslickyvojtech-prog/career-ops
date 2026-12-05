@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návrhy webu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm design review board
+   IDEA three proofs pinned side by side for a decision
+   PICTURE live miniature previews of each concept
+   COLOUR white / graphite, ink, one cobalt accent
+   TYPE Archivo 800 + Inter
+   LAYOUT title across the top, three proofs in a row; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#0e1116,#eef1f5);--mute:light-dark(#545b66,#9aa4b2);--line:light-dark(#d9dde3,#2a313b);--ac:light-dark(#2448f0,#5b7cff);--card:light-dark(#f4f5f7,#181c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1{font:800 clamp(32px,4.4vw,50px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 28px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.c:hover{border-color:var(--ac)}
+.c:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.pv{position:relative;aspect-ratio:16/11;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg)}
+.pv iframe{position:absolute;top:0;left:0;width:1280px;height:880px;border:0;transform-origin:0 0;pointer-events:none}
+.t{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.t b{font:800 22px Archivo,sans-serif}
+.t p{margin:0;color:var(--mute);font-size:15px}
+.t ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.go{margin-top:auto;padding-top:12px;font-weight:600;color:var(--ac)}
+.note{margin-top:24px;color:var(--mute);font-size:14px}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}.pv{aspect-ratio:16/10}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Tři návrhy webu: vyber směr</h1>
+  <p class="lead">Každý návrh je celý web: služby, ukázky, postup, kontakt. Obrázky jsou zatím generované předlohy dílů, nahradí je tvoje rendery. Klikni a projdi si celý.</p>
+  <div class="grid">
+    <a class="c" href="a-vykres.html">
+      <div class="pv"><iframe src="a-vykres.html" title="Náhled návrhu A" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="t"><b>A. Výkresový list</b><p>Čistý, technický, „inženýrský“. Web vypadá jako výkres s popisovým polem.</p>
+        <ul><li>posuvník výkres ↔ 3D model u každé ukázky</li><li>služby jako kusovník</li><li>v noci modrotisk</li></ul><span class="go">Otevřít návrh A →</span></div>
+    </a>
+    <a class="c" href="b-3d-studio.html">
+      <div class="pv"><iframe src="b-3d-studio.html" title="Náhled návrhu B" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="t"><b>B. 3D studio</b><p>Moderní, „produktový“ dojem. Nejvíc efektní.</p>
+        <ul><li>živý 3D model, který jde myší otáčet, zobrazit hrany a řez</li><li>filtr ukázek podle typu</li><li>průvodce poptávkou v 4 krocích</li></ul><span class="go">Otevřít návrh B →</span></div>
+    </a>
+    <a class="c" href="c-dilna.html">
+      <div class="pv"><iframe src="c-dilna.html" title="Náhled návrhu C" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="t"><b>C. Dílna</b><p>Výrazný, přímý, v barvách strojů. Mluví k majitelům dílen.</p>
+        <ul><li>otáčející se ozubená kola v úvodu</li><li>ukázky jako posuvný pás, přepínač výkres / model</li><li>vysvětlení, jak se počítá cena</li></ul><span class="go">Otevřít návrh C →</span></div>
+    </a>
+  </div>
+  <p class="note">Prvky se dají kombinovat, třeba vzhled A s 3D modelem z B.</p>
+</main>
+<script>
+{
+  const ro = new ResizeObserver(es => es.forEach(e => { const f = e.target.querySelector("iframe"); f.style.transform = `scale(${e.contentRect.width / 1280})`; }));
+  document.querySelectorAll(".pv").forEach(p => ro.observe(p));
+}
+</script>
+</body>
+</html>
