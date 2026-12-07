@@ -13,13 +13,13 @@ Počítá se zhruba **5 hodin týdně** (2–3 večery po práci, víkendy voln�
 | 0. Příprava | týden 1 | vybavení a rozhodnutí | Fusion, posuvku, vybraný design webu |
 | 1. Portfolio | týdny 2–7 | 5 ukázek | rendery a výkresy ve složce `img/` |
 | 2. Web | týdny 6–8 | hotový web, zatím neveřejný | web s tvými ukázkami, doména |
-| 3. Úřady | týden 8–9 | legální start | živnost, účet, fakturace, licence |
+| 3. Úřady | týden 8–9 | legální start | souhlas zaměstnavatele, živnost, účet, fakturace, licence |
 | 4. Spuštění | týden 9–12 | první poptávky | zveřejněný web, prvních 40–50 oslovených firem |
 | 5. Růst | měsíc 4–12 | pravidelné zakázky | čísla, podle kterých se rozhodneš, jak dál |
 
 ## Fáze 0: Příprava (týden 1, asi 3 hodiny)
 
-- [ ] **Projdi pracovní smlouvu.** Hledej zmínku o vedlejší činnosti nebo zákazu konkurence. Když tam nic není a nepracuješ ve stejném oboru, je to v pořádku.
+- [ ] **Souhlas zaměstnavatele.** Když budeš pracovat jako konstruktér, potřebuješ jeho předchozí písemný souhlas (§ 304 zákoníku práce). Nejlíp si o něj řekni při podpisu smlouvy, nejpozději před první placenou zakázkou. Postup a vzor žádosti jsou v [`SOUHLAS-ZAMESTNAVATELE.md`](SOUHLAS-ZAMESTNAVATELE.md). Portfolio můžeš dělat i bez souhlasu, učení není výdělečná činnost.
 - [ ] **Nainstaluj Autodesk Fusion** (bezplatná verze Starter / pro osobní použití). Na portfolio stačí. Před instalací si přečti aktuální podmínky licence.
 - [ ] **Pořiď si digitální posuvné měřítko**, pokud žádné nemáš (pár stovek Kč). Budeš ho potřebovat na ukázku č. 2 i na zakázky „díl podle vzoru“.
 - [ ] **Vyber design webu: A, B, C, nebo kombinaci.** Napiš mi.
@@ -60,7 +60,7 @@ Zadání s rozměry je v [`ZADANI-PORTFOLIO.md`](ZADANI-PORTFOLIO.md). Zhruba je
 
 ## Fáze 3: Úřady a administrativa (týden 8–9, asi 2–3 hodiny)
 
-Udělej to až těsně před spuštěním. Zpětně živnost založit nejde.
+Udělej to až těsně před spuštěním a **až budeš mít písemný souhlas zaměstnavatele**. Zpětně živnost založit nejde.
 
 - [ ] **Ohlas živnost** online nebo na živnostenském úřadě přes Jednotný registrační formulář (JRF), jako **vedlejší činnost**. Obor si potvrď na úřadě (volná živnost, technické služby). Poplatek je zhruba 800 Kč online, 1 000 Kč na úřadě.
 - [ ] **Oznámení ČSSZ, zdravotní pojišťovně a finančnímu úřadu.** Přes JRF to často vyřídíš najednou. Na úřadě se zeptej, co ještě musíš udělat sám a do kdy.
@@ -126,7 +126,7 @@ Udělej to až těsně před spuštěním. Zpětně živnost založit nejde.
 
 ## Co teď hned (tento týden)
 
-1. Projdi smlouvu.
+1. Až budeš podepisovat smlouvu jako konstruktér, požádej o souhlas s vedlejší činností (vzor v `SOUHLAS-ZAMESTNAVATELE.md`).
 2. Nainstaluj Fusion a pořiď posuvku.
 3. Napiš mi, který design webu chceš (A, B, C nebo kombinaci).
 4. Začni ukázkou 1: nakresli rukou přírubu na papír.
