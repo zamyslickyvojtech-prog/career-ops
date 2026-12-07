@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ÚDAJE V HLAVIČCE (title, description, Open Graph, JSON-LD) čtou Google a sociální sítě BEZ spuštění skriptu,
+  proto je musíš přepsat ručně: hledej "Jméno Příjmení", "vase-domena.cz", "vas@email.cz", "+420000000000".
+  Návod: ZVEREJNENI.md, krok 6.
+-->
+<!-- SMAŽ PŘED SPUŠTĚNÍM: dokud tu je, vyhledávače stránku neindexují (web ještě není oficiálně spuštěný). -->
+<meta name="robots" content="noindex, nofollow">
+<title>3D modely a výrobní výkresy z papírových podkladů | Jméno Příjmení</title>
+<meta name="description" content="Převedu papírové výkresy, skici i fyzické díly na 3D modely a výrobní výkresy podle norem. STEP pro CNC, DXF pro laser, PDF. Plzeňský a Ústecký kraj, online celá ČR.">
+<link rel="canonical" href="https://www.vase-domena.cz/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Jméno Příjmení – 3D modely a výkresy">
+<meta property="og:title" content="3D modely a výrobní výkresy z papírových podkladů">
+<meta property="og:description" content="Z výkresu, skici nebo starého dílu 3D model a výrobní dokumentace. STEP, DXF, PDF podle norem.">
+<meta property="og:url" content="https://www.vase-domena.cz/">
+<meta property="og:image" content="https://www.vase-domena.cz/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232448f0'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Jméno Příjmení – 3D modely a výrobní výkresy",
+  "description": "Převod papírových výkresů, skic a fyzických dílů na 3D CAD modely a výrobní výkresy. STEP pro CNC, DXF pro laser, PDF podle norem.",
+  "url": "https://www.vase-domena.cz/",
+  "email": "vas@email.cz",
+  "telephone": "+420000000000",
+  "image": "https://www.vase-domena.cz/img/og.png",
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Plzeňský kraj" },
+    { "@type": "AdministrativeArea", "name": "Ústecký kraj" }
+  ],
+  "knowsLanguage": "cs",
+  "serviceType": ["3D modelování", "Digitalizace výkresů", "Výrobní výkresy", "Reverse engineering", "Plechové díly a rozviny DXF"]
+}
+</script>
+<script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+/* Písma jsou uložená přímo na webu (složka fonts/), nic se nenačítá z Googlu. */
+@font-face{font-family:Archivo;font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-weight:700;font-display:swap;src:url(fonts/archivo-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(fonts/archivo-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* Barvy: první hodnota světlý režim, druhá tmavý. --ac akcent pro text, --acb pozadí tlačítek (bílý text). */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#111418);--bg2:light-dark(#ffffff,#181c22);--ink:light-dark(#0e1116,#eef1f5);--mute:light-dark(#4d5561,#a3adba);--line:light-dark(#d3d8df,#2c333d);--ac:light-dark(#2448f0,#8099ff);--acb:light-dark(#2448f0,#3a58ee);--ok:light-dark(#0f7a3d,#5fd393);--err:light-dark(#b3261e,#ff8a80);--m1:light-dark(#f4f6f8,#c9d1db);--m2:light-dark(#b9c2cc,#7f8b99);--m3:light-dark(#6c7785,#3b4450);--ln:var(--ink);--tx:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,62px);font-weight:800;margin-bottom:18px}
+h2{font-size:clamp(28px,3.4vw,44px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 12px}
+a{color:inherit}
+a:hover{color:var(--ac)}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--acb);color:#fff;padding:12px 16px;border-radius:8px}
+.skip:focus{top:12px;color:#fff}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}
+.band.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.sub{color:var(--mute);max-width:60ch;font-size:18px;margin-bottom:28px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.devnote{background:#fff3c4;color:#3d2e00;padding:10px max(5vw,16px);font-size:14px;border-bottom:1px solid #e5c75a}
+.devnote code{font-size:13px}
+
+/* Hlavička */
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.nav{display:flex;align-items:center;gap:6px 22px}
+.brand{font:800 20px/1.1 Archivo,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand i{flex:none;width:26px;height:26px;border-radius:7px;background:var(--acb);display:inline-block;box-shadow:inset -6px -6px 0 rgba(0,0,0,.25)}
+.nav a.l{text-decoration:none;font-weight:500;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+.nav a.l:hover{color:var(--ink)}
+.icon-btn{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn .sun{display:none}
+:root[data-dark=true] .icon-btn .sun{display:block}:root[data-dark=true] .icon-btn .moon{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;background:var(--acb);color:#fff;border:0;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.1);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.nav .btn{min-height:44px;padding:0 16px}
+.nav .btn .s{display:none}
+
+/* Úvod + 3D prohlížeč */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:clamp(28px,4vw,56px) 0 clamp(28px,4vw,56px) max(5vw,16px);max-width:calc(1240px + 5vw);margin-left:auto}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:20px;margin:0}
+.kpi div{margin:0}
+.kpi dt{font:800 30px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi dd{margin:0;color:var(--mute);font-size:14px;line-height:1.35}
+.vp{position:relative;height:min(620px,72vh);min-height:400px;background:radial-gradient(120% 90% at 60% 40%,var(--bg2),var(--bg));border:1px solid var(--line);border-right:0;border-radius:18px 0 0 18px;overflow:hidden;margin:0}
+.vp.live{cursor:grab;touch-action:pan-y}
+.vp.live:active{cursor:grabbing}
+.vp canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.vp .fallback{position:absolute;inset:12% 8% 16%}
+.vp .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.35;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+.tool{position:absolute;left:16px;top:16px;display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;z-index:2}
+.tool button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
+.tool button:hover{color:var(--ink)}
+.tool button[aria-pressed=true]{background:var(--acb);color:#fff}
+.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--mute);z-index:2;margin:0}
+.spec{position:absolute;right:20px;bottom:14px;z-index:2;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:0}
+.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:600}
+.fmt{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:space-between;border-block:1px solid var(--line);padding:18px max(5vw,16px);margin:0;list-style:none;font:800 22px Archivo,sans-serif;color:var(--mute)}
+
+/* Služby */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc article{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;display:flex;flex-direction:column}
+.svc .ph{height:150px;margin:-4px -6px 10px}
+.svc p{color:var(--mute);font-size:15px;margin:6px 0 0}
+.svc .f{margin-top:auto;padding-top:12px;font-size:13px;font-weight:600;color:var(--ac)}
+
+/* Ukázky */
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.flt button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pi{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s,transform .15s}
+.pi:hover{border-color:var(--ac)}
+.pi:focus-within{outline:3px solid var(--ac);outline-offset:2px}
+.pi .ph{aspect-ratio:16/10;background:radial-gradient(100% 80% at 50% 40%,var(--bg2),var(--bg));border-bottom:1px solid var(--line);padding:10px}
+.pi .ph img{width:100%;height:100%;object-fit:contain}
+.pi .ph.real{padding:0;background:#fff}
+.pi .t{padding:14px 16px 16px}
+.pi small{color:var(--ac);font-weight:600}
+.pi p{color:var(--mute);font-size:14px;margin:4px 0 0}
+.pi .open{all:unset;cursor:pointer}
+.pi .open::after{content:"";position:absolute;inset:0}
+.pi .open:focus-visible{outline:none}
+.pi .more{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--ac)}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+
+/* Postup, o mně */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--ac);padding-top:16px}
+.steps b{display:block;font:700 19px Archivo,sans-serif;margin-bottom:4px}
+.steps p{color:var(--mute);font-size:15px}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+.about p{font-size:17px;max-width:62ch}
+
+/* Poptávka */
+.wiz{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.prog{display:flex;gap:6px;margin:4px 0 6px}
+.prog i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--ac)}
+.stepno{font-size:13px;color:var(--mute);margin-bottom:14px}
+#wz h3:focus{outline:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.opts button{min-height:56px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.opts button:hover{border-color:var(--ac)}
+.opts button[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+label .o{font-weight:400;color:var(--mute)}
+input,textarea{width:100%;font:16px Inter,sans-serif;padding:12px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--ac)}
+textarea{min-height:110px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+.out{margin-top:14px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.out:empty{display:none}
+.out.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.out.err{background:color-mix(in srgb,var(--err) 14%,transparent)}
+.out p:last-child{margin-bottom:0}
+.out textarea{margin-top:8px;font-size:14px;min-height:150px}
+.contact dl{margin:0}
+.contact dt{color:var(--mute);font-size:14px}
+.contact dd{margin:0 0 16px;font:700 20px Archivo,sans-serif;overflow-wrap:anywhere}
+.contact dd a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.contact dd a:hover{text-decoration:underline}
+
+/* Otázky */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:12px 0;min-height:44px}
+details p{color:var(--mute);margin:0 0 14px}
+
+/* Patička */
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;align-items:center}
+footer .who b{color:var(--ink)}
+footer p{margin:0}
+footer a{display:inline-block;padding:10px 0}
+
+/* Detail ukázky (lightbox) */
+dialog.lb{width:min(980px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);overflow:auto}
+dialog.lb::backdrop{background:rgba(8,10,14,.66)}
+.lb-head{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2);z-index:1}
+.lb-head h2{font-size:22px;margin:0;margin-right:auto}
+.lb-head small{display:block;color:var(--ac);font:600 13px Inter,sans-serif;letter-spacing:0}
+.tabs{display:flex;gap:4px;padding:12px 20px 0;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border-radius:10px 10px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--bg);color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acb);color:#fff;border-color:var(--acb)}
+.lb-fig{margin:0 20px;border:1px solid var(--line);border-radius:0 12px 12px 12px;aspect-ratio:16/10;max-height:62dvh;width:calc(100% - 40px);background:radial-gradient(100% 80% at 50% 40%,var(--bg2),var(--bg));display:grid;place-items:center;overflow:hidden}
+.lb-fig.real{background:#fff}
+.lb-fig{position:relative}.lb-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lb-fig .phw{width:100%;height:100%;padding:4%}
+.lb-body{padding:16px 20px 22px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px 28px}
+.lb-body p{color:var(--mute);margin:0}
+.lb-body dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px}
+.lb-body dt{color:var(--mute)}.lb-body dd{margin:0;font-weight:600}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-right:max(5vw,16px)}
+  .vp{border-radius:18px;border-right:1px solid var(--line)}
+  .svc,.port{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wiz,.faq,.about{grid-template-columns:minmax(0,1fr)}
+  .about{gap:0}
+}
+@media(max-width:760px){.nav a.l{display:none}}
+@media(max-width:600px){
+  .svc,.port,.steps,.opts{grid-template-columns:minmax(0,1fr)}
+  .vp{height:360px;min-height:0}
+  .spec{display:none}
+  .kpi dt{font-size:24px}
+  .fmt{font-size:17px;justify-content:flex-start;gap:8px 22px}
+  .nav{gap:8px}
+  .nav .btn .l{display:none}.nav .btn .s{display:inline}
+  .brand{font-size:18px}
+  .lb-body{grid-template-columns:minmax(0,1fr)}
+  .lb-fig{margin:0 12px;width:calc(100% - 24px)}.tabs{padding:12px 12px 0}.lb-body{padding:16px 12px 20px}
+  .tool button{padding:0 11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pi{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<div class="devnote" id="devnote" hidden role="note">Náhled: v <code>index.html</code> (blok <code>CONFIG</code>) ještě nejsou vyplněné tvoje kontaktní údaje. Tahle lišta zmizí sama, až je doplníš.</div>
+
+<header><nav class="nav wrap" aria-label="Hlavní menu">
+  <a class="brand" href="#top"><i aria-hidden="true"></i><span class="js-name">Jméno Příjmení</span></a>
+  <a class="l" href="#sluzby">Služby</a><a class="l" href="#prace">Ukázky</a><a class="l" href="#postup">Postup</a><a class="l" href="#faq">Otázky</a>
+  <button class="icon-btn" type="button" id="theme" aria-pressed="false" aria-label="Tmavý režim">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+  </button>
+  <a class="btn" href="#poptavka"><span class="l">Nacenit zakázku</span><span class="s">Poptávka</span></a>
+</nav></header>
+
+<main id="obsah">
+<section class="hero" id="top" aria-labelledby="h-hero">
+  <div>
+    <h1 id="h-hero">Z výkresu, skici nebo starého dílu přesný 3D model a výrobní výkres</h1>
+    <p class="sub">Převedu papírové výkresy, skici i fyzické díly na 3D modely a výrobní dokumentaci. STEP pro CNC, DXF pro laser, PDF podle norem.</p>
+    <div class="ctas"><a class="btn" href="#poptavka">Poslat podklady</a><a class="btn ghost" href="#prace">Ukázky práce</a></div>
+    <dl class="kpi" id="kpi">
+      <div><dt id="kpi1">24 h</dt><dd id="kpi1d">cenová nabídka</dd></div>
+      <div><dt>6</dt><dd>výstupních formátů</dd></div>
+      <div><dt>ISO</dt><dd>výkresy podle norem</dd></div>
+    </dl>
+  </div>
+  <figure class="vp" id="vp" aria-label="3D model příruby s nákružkem">
+    <div class="grid" aria-hidden="true"></div>
+    <div class="fallback" data-ph="flange" data-seed="4" role="img" aria-label="Ilustrace příruby s nákružkem"></div>
+    <div class="tool" role="group" aria-label="Zobrazení modelu" hidden>
+      <button type="button" data-m="model" aria-pressed="true">Model</button>
+      <button type="button" data-m="edges" aria-pressed="false">Hrany</button>
+      <button type="button" data-m="cut" aria-pressed="false">Řez</button>
+    </div>
+    <p class="hint" hidden>Tažením nebo šipkami otočíte</p>
+    <dl class="spec"><dt>Díl</dt><dd>Příruba Ø120</dd><dt>Materiál</dt><dd>C45</dd><dt>Výstup</dt><dd>STEP, PDF</dd></dl>
+  </figure>
+</section>
+
+<ul class="fmt" aria-label="Výstupní formáty"><li>STEP</li><li>IGES</li><li>DXF</li><li>DWG</li><li>PDF</li><li>STL</li></ul>
+
+<section class="band" id="sluzby" aria-labelledby="h-sluzby"><div class="wrap">
+  <h2 id="h-sluzby">Co pro vás udělám</h2>
+  <p class="sub">Pro strojírny, kovovýroby, laserová centra a konstrukční kanceláře, které potřebují modely a výkresy bez vlastního konstruktéra.</p>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band alt" id="prace" aria-labelledby="h-prace"><div class="wrap">
+  <h2 id="h-prace">Ukázky práce</h2>
+  <p class="sub">Kliknutím na ukázku otevřete detail<span id="vykres-hint" hidden> s výkresem</span>.</p>
+  <div class="flt" id="flt" role="group" aria-label="Filtrovat ukázky"></div>
+  <div class="port" id="port" aria-live="polite"></div>
+  <!-- Pokud jednou přidáš ukázku ze skutečné zakázky (se souhlasem zákazníka), uprav tuhle větu. -->
+  <p class="note">Ukázky jsou vlastní cvičné díly, ne zakázky zákazníků. <span id="ph-note">Náhledy jsou zatím ilustrační, skutečné rendery a výkresy doplním.</span></p>
+</div></section>
+
+<section class="band" id="postup" aria-labelledby="h-postup"><div class="wrap">
+  <h2 id="h-postup">Jak to probíhá</h2>
+  <p class="sub">Bez schůzek a složitého zadávání. Většinu zakázek vyřešíme e-mailem.</p>
+  <ol class="steps">
+    <li><b>Pošlete podklady</b><p>Sken nebo fotku výkresu, skicu, fotky dílu s rozměry. Díl můžete předat i osobně.</p></li>
+    <li><b id="st2">Cena a termín</b><p>Pevná cena za celou zakázku a termín. Nejasnosti doptám předem.</p></li>
+    <li><b>Model a výkres</b><p>Rozpracovaný model vám můžu ukázat k odsouhlasení.</p></li>
+    <li><b>Předání</b><p id="st4">Soubory v požadovaných formátech.</p></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="o-mne" aria-labelledby="h-omne" hidden><div class="wrap about">
+  <h2 id="h-omne">Kdo to dělá</h2>
+  <div id="omne"></div>
+</div></section>
+
+<section class="band" id="poptavka" aria-labelledby="h-poptavka"><div class="wrap wiz">
+  <div class="card">
+    <h2 id="h-poptavka">Poptávka za minutu</h2>
+    <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div id="wz"></div>
+    <div class="out" id="out" role="status" aria-live="polite"></div>
+  </div>
+  <div class="contact">
+    <h3 style="margin-bottom:16px">Nebo napište přímo</h3>
+    <dl>
+      <dt>E-mail</dt><dd><a class="js-mail" href="mailto:vas@email.cz">vas@email.cz</a></dd>
+      <dt class="js-phone-row">Telefon</dt><dd class="js-phone-row"><a class="js-phone" href="tel:+420000000000">+420 000 000 000</a></dd>
+      <dt>Působím</dt><dd class="js-region">Plzeňský a Ústecký kraj, online celá ČR</dd>
+    </dl>
+    <p style="color:var(--mute);font-size:15px">Výkresy a fotky pošlete jako přílohu e-mailu. Velké soubory přes WeTransfer nebo Úschovnu.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="faq" aria-labelledby="h-faq"><div class="wrap faq">
+  <h2 id="h-faq">Časté otázky</h2>
+  <div>
+    <details><summary>Kolik to stojí?</summary><p id="faq-cena">Cenu znáte předem, vždy za celou zakázku. Záleží na složitosti dílu, počtu výkresů a kvalitě podkladů. Pošlete podklady a ozvu se s cenou a termínem.</p></details>
+    <details><summary>Stačí fotka nebo ručně kreslená skica?</summary><p>Ano, pokud jsou na ní rozměry. Když rozměry chybí, doptám se. Fyzický díl můžete předat osobně a změřím ho sám.</p></details>
+    <details><summary>Zůstanou moje výkresy důvěrné?</summary><p>Ano. Podklady zákazníků nezveřejňuji a nikomu nepředávám. Na přání podepíšu smlouvu o mlčenlivosti (NDA).</p></details>
+    <details><summary>Jak rychle to bude?</summary><p id="faq-termin">Termín vždy potvrdím předem, podle rozsahu zakázky.</p></details>
+    <details><summary>V jakých formátech soubory dostanu?</summary><p>STEP, IGES, DXF, DWG, PDF nebo STL, podle toho, co potřebujete pro výrobu. Výkresy kreslím podle norem ČSN EN ISO.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="who">
+    <p><b class="js-name">Jméno Příjmení</b> · 3D modelování a výrobní dokumentace</p>
+    <p id="f-legal" hidden></p>
+    <p>Podklady zákazníků nezveřejňuji.</p>
+  </div>
+  <p><a href="obchodni-podminky.html">Obchodní podmínky</a> · <a class="js-mail" href="mailto:vas@email.cz">vas@email.cz</a></p>
+</div></footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lb-t">
+  <div class="lb-head"><h2 id="lb-t"></h2><button class="icon-btn" type="button" id="lb-x" aria-label="Zavřít detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="tabs" id="lb-tabs" role="tablist" aria-label="Pohled"></div>
+  <div class="lb-fig" id="lb-fig" role="tabpanel"></div>
+  <div class="lb-body"><p id="lb-p"></p><dl id="lb-dl"></dl></div>
+</dialog>
+
+<script src="ph.js"></script>
+<script>
+{
+  /* =====================================================================
+     CONFIG: tady upravuješ všechno, co se na webu mění. Nic jiného měnit nemusíš.
+     Texty v uvozovkách přepiš; prázdné "" znamená „nezobrazovat“.
+     ===================================================================== */
+  const CONFIG = {
+    jmeno: "Jméno Příjmení",
+    email: "vas@email.cz",
+    telefon: "+420 000 000 000",            // "" = telefon se nezobrazí
+    oblast: "Plzeňský a Ústecký kraj, online celá ČR",
+
+    // Povinné údaje podnikatele na webu (§ 435 občanského zákoníku). Vyplň po založení živnosti.
+    ico: "",                                 // např. "12345678"; prázdné = řádek s IČO se nezobrazí
+    sidlo: "",                               // sídlo podle živnostenského rejstříku (může být i virtuální sídlo)
+    rejstrik: "Fyzická osoba zapsaná v živnostenském rejstříku.",  // zobrazí se jen s vyplněným IČO
+
+    domena: "https://www.vase-domena.cz",    // adresa webu bez lomítka na konci
+
+    // Formspree: ID formuláře (část adresy za /f/, např. "xyzabcde"). Prázdné = formulář jen připraví e-mail.
+    formspreeId: "",
+
+    // Sliby zákazníkům. Nech jen to, co zvládneš i vedle zaměstnání. Prázdné "" = věta zmizí.
+    odezva: "do 24 hodin",                   // jak rychle pošleš cenu: „Ozvu se s cenou {odezva}.“
+    odezvaKratce: "24 h",                    // velké číslo v úvodu (prázdné = místo něj „NDA na přání“)
+    termin: "Jednoduchý díl obvykle za 2–5 pracovních dní, sestavy podle rozsahu.",
+    upravy: "Drobné úpravy po předání v ceně.",
+
+    // Sekce „Kdo to dělá“. Jen pravdivé věty. Prázdné pole [] = sekce se skryje.
+    oMne: [
+      "Jsem strojař: vystudoval jsem střední průmyslovou školu a strojní fakultu.",
+      "Modeluji v Autodesk Fusion, mám zkušenosti i s Inventorem. Výkresy kreslím podle platných norem ČSN EN ISO.",
+      "Každou zakázku dělám osobně, od prvního dotazu po předání souborů."
+    ],
+
+    /* UKÁZKY PRÁCE (podle ZADANI-PORTFOLIO.md).
+       Jak vyměnit ilustraci za skutečný obrázek:
+         1. Ulož soubory do složky img/ (viz img/README.txt), např. img/01-po.png a img/01-vykres.png
+         2. Do položky napiš  img: "img/01-po.png"  (render) a  vykres: "img/01-vykres.png"  (výkres)
+         3. Volitelně  pred: "img/01-pred.jpg"  (původní zadání: sken, fotka s posuvkou)
+       Dokud je img prázdné, ukáže se vygenerovaná ilustrace (ph + seed).
+       Záložka „Výkres“ v detailu se objeví jen u ukázky, která má vyplněné pole vykres.
+       Novou ukázku přidáš zkopírováním celého bloku { … }, včetně čárky za ním. */
+    UKAZKY: [
+      { kat: "Digitalizace", nazev: "Příruba s nákružkem",
+        popis: "Ručně kreslený výkres převedený na 3D model a nový výrobní výkres s tolerancemi a drsnostmi.",
+        parametry: [["Materiál", "C45 (12 050)"], ["Rozměry", "Ø120, délka 44"], ["Díra", "Ø40 H7 s drážkou pro pero"], ["Výstup", "STEP, PDF"]],
+        img: "", vykres: "", pred: "", ph: "flange", seed: 21 },
+      { kat: "Díl podle vzoru", nazev: "Náhradní díl podle vzoru",
+        popis: "Díl bez dokumentace odměřený posuvkou. Funkční rozměry s tolerancemi, ostatní podle ISO 2768.",
+        parametry: [["Postup", "měření, model, výkres"], ["Výstup", "STEP, PDF"]],
+        img: "", vykres: "", pred: "", ph: "gear", seed: 8 },
+      { kat: "Plech", nazev: "Ohýbaný U-držák",
+        popis: "Plechový díl s rozvinem a čarami ohybu. Rozvin v DXF připravený pro laser.",
+        parametry: [["Materiál", "S235JR, tl. 2 mm"], ["Ohyb", "90°, R2, K = 0,44"], ["Výstup", "DXF, STEP, PDF"]],
+        img: "", vykres: "", pred: "", ph: "bracket", seed: 2 },
+      { kat: "Svařence", nazev: "Podstavec pod stroj",
+        popis: "Svařenec z jeklů se značkami svarů a kusovníkem s řeznými délkami profilů.",
+        parametry: [["Rozměr", "600 × 400 × 750 mm"], ["Profily", "jekl 40×40×3, 30×30×2,5"], ["Výstup", "PDF, STEP"]],
+        img: "", vykres: "", pred: "", ph: "frame", seed: 5 },
+      { kat: "Sestavy", nazev: "Strojní svěrák",
+        popis: "Sestava s pozicemi, kusovníkem a rozloženým pohledem, k tomu výrobní výkresy vybraných dílů.",
+        parametry: [["Pozic", "8–10"], ["Pohybový šroub", "Tr16×4"], ["Výstup", "STEP, PDF"]],
+        img: "", vykres: "", pred: "", ph: "vise", seed: 3 }
+    ]
+  };
+  /* ====================== konec CONFIG ====================== */
+
+  const SLUZBY = [
+    { n: "Digitalizace výkresů", p: "Papírový výkres převedu na 3D model a nový výkres podle norem.", f: "STEP · PDF · DWG", ph: "shaft-3d", s: 3 },
+    { n: "Díl podle vzoru", p: "Díl bez dokumentace změřím, vymodeluji a připravím pro výrobu.", f: "STEP · PDF", ph: "gear", s: 8 },
+    { n: "Plechové díly", p: "Ohýbané díly s rozvinem, připravené pro laser a ohraňovací lis.", f: "DXF · STEP · PDF", ph: "bracket", s: 2 },
+    { n: "Svařence a rámy", p: "Výkres svařence se značkami svarů a kusovník s řeznými délkami.", f: "PDF · STEP", ph: "frame", s: 11 },
+    { n: "Výkresy z 3D modelu", p: "K vašemu modelu doplním řezy, kóty, tolerance, drsnosti a kusovník.", f: "PDF · DWG", ph: "shaft-draw", s: 5 },
+    { n: "Převod STL na STEP", p: "Síť ze skenu nebo 3D tisku přemodeluji na čistý parametrický model.", f: "STEP", ph: "flange", s: 9 }
+  ];
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const $ = id => document.getElementById(id);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Kontaktní údaje a texty z CONFIG ---------- */
+  $$(".js-name").forEach(e => e.textContent = CONFIG.jmeno);
+  $$(".js-mail").forEach(e => { e.textContent = CONFIG.email; e.href = "mailto:" + CONFIG.email; });
+  $$(".js-region").forEach(e => e.textContent = CONFIG.oblast);
+  if (CONFIG.telefon) $$(".js-phone").forEach(e => { e.textContent = CONFIG.telefon; e.href = "tel:" + CONFIG.telefon.replace(/[^\d+]/g, ""); });
+  else $$(".js-phone-row").forEach(e => e.hidden = true);
+  document.title = document.title.replace("Jméno Příjmení", CONFIG.jmeno);
+  if (CONFIG.domena) {
+    const url = CONFIG.domena.replace(/\/+$/, "") + "/";
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+  }
+  if (CONFIG.ico) {
+    const l = $("f-legal");
+    l.textContent = ["IČO: " + CONFIG.ico, CONFIG.sidlo ? "Sídlo: " + CONFIG.sidlo : "", CONFIG.rejstrik].filter(Boolean).join(" · ");
+    l.hidden = false;
+  }
+  if (/vas@email\.cz|Jméno Příjmení/.test(CONFIG.email + CONFIG.jmeno)) $("devnote").hidden = false;
+
+  if (CONFIG.odezvaKratce) $("kpi1").textContent = CONFIG.odezvaKratce;
+  else { $("kpi1").textContent = "NDA"; $("kpi1d").textContent = "na přání"; }
+  if (CONFIG.odezva) {
+    $("st2").textContent = "Cena " + CONFIG.odezva;
+    $("faq-cena").textContent = $("faq-cena").textContent.replace("s cenou a termínem.", "s cenou a termínem " + CONFIG.odezva + ".");
+  }
+  if (CONFIG.termin) $("faq-termin").textContent = CONFIG.termin + " Termín vždy potvrdím předem.";
+  if (CONFIG.upravy) $("st4").textContent += " " + CONFIG.upravy;
+  if (CONFIG.oMne && CONFIG.oMne.length) { $("omne").innerHTML = CONFIG.oMne.map(t => `<p>${esc(t)}</p>`).join(""); $("o-mne").hidden = false; }
+
+  /* ---------- Motiv světlý / tmavý ---------- */
+  const root = document.documentElement, darkMq = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : darkMq.matches;
+  const syncTheme = () => { const d = isDark(); root.dataset.dark = d; $("theme").setAttribute("aria-pressed", d); };
+  $("theme").addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    syncTheme(); window.dispatchEvent(new Event("themechange"));
+  });
+  darkMq.addEventListener("change", () => { syncTheme(); window.dispatchEvent(new Event("themechange")); });
+  syncTheme();
+
+  /* ---------- Služby ---------- */
+  $("svc").innerHTML = SLUZBY.map(s => `<article><div class="ph" aria-hidden="true">${PH.svg(s.ph, s.s)}</div><h3>${esc(s.n)}</h3><p>${esc(s.p)}</p><div class="f">${esc(s.f)}</div></article>`).join("");
+
+  /* ---------- Ukázky + filtr ---------- */
+  const U = CONFIG.UKAZKY.map((u, i) => ({ ...u, i }));
+  const imgOrPh = (src, alt, ph, seed, cls) => src
+    ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" data-ph-kind="${esc(ph)}" data-ph-seed="${seed}">`
+    : `<div class="${cls || ""}" role="img" aria-label="${esc(alt)} (ilustrace)">${PH.svg(ph, seed)}</div>`;
+  // Když obrázek chybí nebo má špatný název, ukáže se místo něj ilustrace (a v konzoli upozornění).
+  document.addEventListener("error", e => {
+    const im = e.target;
+    if (!(im instanceof HTMLImageElement) || !im.dataset.phKind) return;
+    console.warn("Obrázek nenalezen:", im.getAttribute("src"));
+    const box = im.parentElement; box.classList.remove("real");
+    box.innerHTML = `<div class="phw" role="img" aria-label="${esc(im.alt)} (ilustrace)">${PH.svg(im.dataset.phKind, +im.dataset.phSeed)}</div>`;
+  }, true);
+
+  $("ph-note").hidden = U.every(u => u.img);
+  $("vykres-hint").hidden = !U.some(u => u.vykres);
+  const kat = ["Vše", ...new Set(U.map(u => u.kat))]; let cur = "Vše";
+  const drawPort = () => {
+    $("port").innerHTML = U.filter(u => cur === "Vše" || u.kat === cur).map(u => `<article class="pi">
+      <div class="ph${u.img ? " real" : ""}">${imgOrPh(u.img, u.nazev, u.ph, u.seed, "phw")}</div>
+      <div class="t"><small>${esc(u.kat)}</small><h3><button class="open" type="button" data-i="${u.i}" aria-haspopup="dialog">${esc(u.nazev)}</button></h3><p>${esc(u.popis)}</p>
+      <span class="more" aria-hidden="true">Detail${u.vykres ? " a výkres" : ""} →</span></div></article>`).join("");
+  };
+  const drawFlt = () => { $("flt").innerHTML = kat.map(k => `<button type="button" aria-pressed="${k === cur}">${esc(k)}</button>`).join(""); };
+  $("flt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cur = b.textContent; drawFlt(); drawPort(); $$("#flt button").find(x => x.textContent === cur)?.focus(); });
+  if (kat.length > 2) drawFlt(); else $("flt").hidden = true;
+  drawPort();
+
+  /* ---------- Detail ukázky (dialog) ---------- */
+  const lb = $("lb"); let lbFrom = null, lbItem = null, lbView = "img";
+  const VIEWS = [["pred", "Zadání"], ["img", "3D model"], ["vykres", "Výkres"]];
+  const showView = (v, focus) => {
+    lbView = v; const u = lbItem, label = VIEWS.find(x => x[0] === v)[1];
+    $$("#lb-tabs button").forEach(b => { const on = b.dataset.v === v; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    const fig = $("lb-fig"), src = u[v];
+    fig.classList.toggle("real", !!src);
+    fig.setAttribute("aria-labelledby", "tab-" + v);
+    fig.innerHTML = src ? `<img src="${esc(src)}" alt="${esc(u.nazev)}: ${esc(label.toLowerCase())}" data-ph-kind="${esc(u.ph)}" data-ph-seed="${u.seed}">`
+      : `<div class="phw" role="img" aria-label="${esc(u.nazev)} (ilustrace)">${PH.svg(u.ph, u.seed)}</div>`;
+  };
+  const openLb = (i, from) => {
+    lbItem = U[i]; lbFrom = from;
+    $("lb-t").innerHTML = `<small>${esc(lbItem.kat)}</small>${esc(lbItem.nazev)}`;
+    $("lb-p").textContent = lbItem.popis;
+    $("lb-dl").innerHTML = (lbItem.parametry || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+    const views = VIEWS.filter(([k]) => k === "img" || lbItem[k]);
+    $("lb-tabs").hidden = views.length < 2;
+    $("lb-tabs").innerHTML = views.map(([k, l]) => `<button type="button" role="tab" id="tab-${k}" data-v="${k}" aria-controls="lb-fig">${l}</button>`).join("");
+    showView("img");
+    lb.showModal();
+    $("lb-x").focus();
+  };
+  $("port").addEventListener("click", e => { const b = e.target.closest("button.open"); if (b) openLb(+b.dataset.i, b); });
+  $("lb-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showView(b.dataset.v); });
+  $("lb-tabs").addEventListener("keydown", e => {
+    const bs = $$("#lb-tabs button"), n = bs.findIndex(b => b.dataset.v === lbView); let j = null;
+    if (e.key === "ArrowRight") j = (n + 1) % bs.length; else if (e.key === "ArrowLeft") j = (n - 1 + bs.length) % bs.length;
+    else if (e.key === "Home") j = 0; else if (e.key === "End") j = bs.length - 1;
+    if (j !== null) { e.preventDefault(); showView(bs[j].dataset.v, true); }
+  });
+  $("lb-x").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });   // klik mimo okno
+  lb.addEventListener("close", () => { lbFrom?.focus(); });                 // Esc zavírá prohlížeč sám
+
+  /* ---------- Průvodce poptávkou ---------- */
+  const st = { typ: "", pocet: "", termin: "", jmeno: "", email: "", telefon: "", odkaz: "", poznamka: "" }; let step = 0;
+  const Q = [
+    { t: "Co potřebujete?", k: "typ", o: ["Digitalizace výkresů", "Díl podle vzoru", "Plechový díl / DXF", "Svařenec / rám", "Výkresy z modelu", "Něco jiného"] },
+    { t: "Kolik dílů nebo výkresů?", k: "pocet", o: ["1 díl", "2–5", "6–20", "Víc než 20"] },
+    { t: "Kdy to potřebujete?", k: "termin", o: ["Co nejdřív", "Do 14 dní", "Do měsíce", "Není to spěch"] }
+  ];
+  const useForm = !!CONFIG.formspreeId;
+  const summary = () => `Typ: ${st.typ}\nPočet: ${st.pocet}\nTermín: ${st.termin}\n` + (st.odkaz ? `Soubory: ${st.odkaz}\n` : "") + `\n${st.poznamka}\n\n${st.jmeno}\n${st.email}` + (st.telefon ? `\n${st.telefon}` : "");
+  const out = $("out"), setOut = (cls, html) => { out.className = "out" + (cls ? " " + cls : ""); out.innerHTML = html; };
+  const render = focus => {
+    $$(".prog i").forEach((i, n) => i.classList.toggle("on", n <= step));
+    const head = `<p class="stepno">Krok ${step + 1} ze 4</p>`;
+    if (step < 3) {
+      const q = Q[step];
+      $("wz").innerHTML = `${head}<h3 tabindex="-1">${q.t}</h3><div class="opts" role="group" aria-label="${esc(q.t)}">${q.o.map(o => `<button type="button" aria-pressed="${st[q.k] === o}">${esc(o)}</button>`).join("")}</div>${step ? '<div class="row"><button class="btn ghost" type="button" data-back>Zpět</button></div>' : ""}`;
+    } else {
+      $("wz").innerHTML = `${head}<h3 tabindex="-1">Kam poslat nabídku?</h3>
+        <form id="wf" novalidate>
+          <label for="w-n">Jméno a firma</label><input id="w-n" name="jmeno" autocomplete="name" required value="${esc(st.jmeno)}">
+          <label for="w-m">E-mail</label><input id="w-m" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(st.email)}">
+          <label for="w-tel">Telefon <span class="o">(nepovinné)</span></label><input id="w-tel" name="telefon" type="tel" autocomplete="tel" value="${esc(st.telefon)}">
+          ${useForm ? `<label for="w-o">Odkaz na soubory <span class="o">(nepovinné: WeTransfer, Úschovna, Google Disk…)</span></label><input id="w-o" name="odkaz" value="${esc(st.odkaz)}">` : ""}
+          <label for="w-t">Poznámka k zakázce <span class="o">(nepovinné)</span></label><textarea id="w-t" name="poznamka" placeholder="Materiál, formáty, cokoli důležitého.">${esc(st.poznamka)}</textarea>
+          <div class="hp" aria-hidden="true"><label for="w-hp">Nevyplňujte</label><input id="w-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <p class="small">${useForm
+            ? "Výkresy a fotky můžete poslat odkazem výše, nebo jako přílohu v odpovědi na můj e-mail. Formulář odesílá služba Formspree; údaje použiji jen k odpovědi na vaši poptávku."
+            : `Otevře se váš e-mailový program s připravenou zprávou na <b>${esc(CONFIG.email)}</b>. Přiložte k ní výkresy nebo fotky. Údaje použiji jen k odpovědi na vaši poptávku.`}</p>
+          <div class="row"><button class="btn ghost" type="button" data-back>Zpět</button><button class="btn" type="submit">${useForm ? "Odeslat poptávku" : "Připravit e-mail"}</button></div>
+        </form>`;
+    }
+    if (focus) $("wz").querySelector("h3").focus();
+  };
+  const readForm = () => { const f = $("wf"); ["jmeno", "email", "telefon", "poznamka"].forEach(k => st[k] = f.elements[k].value.trim()); if (f.elements.odkaz) st.odkaz = f.elements.odkaz.value.trim(); };
+  $("wz").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.type === "submit") return;
+    if (b.hasAttribute("data-back")) { if ($("wf")) readForm(); step--; setOut("", ""); render(true); return; }
+    if (step < 3) { st[Q[step].k] = b.textContent; step++; render(true); }
+  });
+  $("wz").addEventListener("submit", async e => {
+    e.preventDefault(); const f = e.target; readForm();
+    const bad = [...f.elements].find(el => el.willValidate && !el.checkValidity());
+    if (bad) { setOut("err", `<p>${bad.name === "email" && st.email ? "Zkontrolujte prosím tvar e-mailové adresy." : "Vyplňte prosím jméno a e-mail."}</p>`); bad.focus(); return; }
+    const subject = `Poptávka: ${st.typ} (${st.jmeno})`;
+    const mailto = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary())}`;
+    if (!useForm) {
+      setOut("", `<p>Otevírám e-mail s připravenou zprávou. Nezapomeňte přiložit výkresy nebo fotky.</p>
+        <p>Pokud se nic neotevřelo, pošlete text níže na <a href="${esc(mailto)}">${esc(CONFIG.email)}</a>.</p>
+        <label for="w-copy">Text poptávky</label><textarea id="w-copy" readonly>${esc(summary())}</textarea>
+        <div class="row"><button class="btn ghost" type="button" id="w-copybtn">Zkopírovat text</button></div>`);
+      $("w-copybtn").addEventListener("click", async ev => {
+        try { await navigator.clipboard.writeText(summary()); ev.target.textContent = "Zkopírováno"; }
+        catch (err) { $("w-copy").select(); ev.target.textContent = "Text je označený, zkopírujte ho (Ctrl+C)"; }
+      });
+      location.href = mailto;
+      return;
+    }
+    const btn = f.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = "Odesílám…"; f.setAttribute("aria-busy", "true");
+    try {
+      const res = await fetch(`https://formspree.io/f/${encodeURIComponent(CONFIG.formspreeId)}`, {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: subject, typ: st.typ, pocet: st.pocet, termin: st.termin, jmeno: st.jmeno, email: st.email, telefon: st.telefon, odkaz: st.odkaz, poznamka: st.poznamka, _gotcha: f.elements._gotcha.value })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      $("wz").innerHTML = `<h3 tabindex="-1">Děkuji, poptávka dorazila.</h3><p style="margin-top:10px">Ozvu se ${esc(CONFIG.odezva || "co nejdřív")} na ${esc(st.email)}. Výkresy nebo fotky mi můžete poslat jako přílohu v odpovědi na můj e-mail${st.odkaz ? "" : ", nebo rovnou na " + esc(CONFIG.email)}.</p>
+        <div class="row"><button class="btn ghost" type="button" id="w-new">Nová poptávka</button></div>`;
+      $$(".prog i").forEach(i => i.classList.add("on"));
+      setOut("ok", "<p>Odesláno.</p>");
+      $("wz").querySelector("h3").focus();
+      $("w-new").addEventListener("click", () => { Object.keys(st).forEach(k => st[k] = ""); step = 0; setOut("", ""); render(true); });
+    } catch (err) {
+      btn.disabled = false; btn.textContent = "Zkusit znovu"; f.removeAttribute("aria-busy");
+      setOut("err", `<p>Poptávku se nepodařilo odeslat. Zkuste to prosím znovu, nebo mi napište přímo na <a href="${esc(mailto)}">${esc(CONFIG.email)}</a>.</p>`);
+    }
+  });
+  render(false);
+
+  /* ---------- 3D prohlížeč (three.js r128, uložený ve vendor/) ----------
+     Knihovna se stáhne až po načtení stránky. Když prohlížeč neumí WebGL nebo se knihovna
+     nenačte, zůstane vidět kreslená ilustrace příruby. */
+  const vp = $("vp");
+  const webgl = (() => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch (e) { return false; } })();
+  const initViewer = () => {
+    const T = window.THREE; if (!T) return;
+    let ren;
+    try { ren = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+    ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.localClippingEnabled = true;
+    ren.domElement.setAttribute("aria-hidden", "true");
+    const sc = new T.Scene(), cam = new T.PerspectiveCamera(35, 1, 1, 2000);
+    cam.position.set(0, 120, 300); cam.lookAt(0, 10, 0);
+    sc.add(new T.HemisphereLight(0xffffff, 0x445566, 0.9));
+    const d1 = new T.DirectionalLight(0xffffff, 0.9); d1.position.set(150, 250, 200); sc.add(d1);
+    const d2 = new T.DirectionalLight(0x9fb4ff, 0.35); d2.position.set(-200, 50, -100); sc.add(d2);
+    // Geometrie podle ukázky 1: příruba Ø120 × 14, nákružek Ø60, délka 44, díra Ø40 s drážkou 12 (t2 = 3,3), 4× Ø11 na Ø90.
+    const bore = () => { const b = new T.Path(), a = Math.asin(6 / 20), y = 20 * Math.cos(a); b.moveTo(6, y); b.lineTo(6, 23.3); b.lineTo(-6, 23.3); b.lineTo(-6, y); b.absarc(0, 0, 20, Math.PI / 2 + a, Math.PI / 2 - a + Math.PI * 2, false); return b; };
+    const plate = new T.Shape(); plate.absarc(0, 0, 60, 0, Math.PI * 2, false);
+    for (let i = 0; i < 4; i++) { const h = new T.Path(), a = Math.PI / 4 + i * Math.PI / 2; h.absarc(45 * Math.cos(a), 45 * Math.sin(a), 5.5, 0, Math.PI * 2, true); plate.holes.push(h); }
+    plate.holes.push(bore());
+    const hub = new T.Shape(); hub.absarc(0, 0, 30, 0, Math.PI * 2, false); hub.holes.push(bore());
+    const opt = { bevelEnabled: true, bevelThickness: 1, bevelSize: 1, bevelSegments: 2, curveSegments: 72 };
+    const g1 = new T.ExtrudeGeometry(plate, { ...opt, depth: 12 }), g2 = new T.ExtrudeGeometry(hub, { ...opt, depth: 28 }); g2.translate(0, 0, 14);
+    const clip = [new T.Plane(new T.Vector3(-1, 0, 0), 0)];
+    const mat = new T.MeshStandardMaterial({ color: 0xc3ccd6, metalness: .45, roughness: .32, side: T.DoubleSide });
+    const lmat = new T.LineBasicMaterial({ color: 0x1b2230, transparent: true, opacity: .35 });
+    const part = new T.Group(); part.rotation.x = -Math.PI / 2;
+    const meshes = [g1, g2].map(g => new T.Mesh(g, mat)), lines = [g1, g2].map(g => new T.LineSegments(new T.EdgesGeometry(g, 25), lmat));
+    [...meshes, ...lines].forEach(o => part.add(o));
+    const pivot = new T.Group(); pivot.add(part); pivot.position.y = -10; pivot.rotation.x = .25; sc.add(pivot);
+    let mode = "model", dirty = true;
+    const accent = () => getComputedStyle(vp).getPropertyValue("--ac").trim() || "#5b7cff";
+    const setMode = m => {
+      mode = m;
+      meshes.forEach(o => o.visible = m !== "edges");
+      if (m === "edges") { try { lmat.color.setStyle(accent()); } catch (e) { lmat.color.set(0x5b7cff); } } else lmat.color.set(isDark() ? 0x0b0e13 : 0x1b2230);
+      lmat.opacity = m === "edges" ? 1 : .35;
+      mat.clippingPlanes = lmat.clippingPlanes = m === "cut" ? clip : [];
+      mat.needsUpdate = lmat.needsUpdate = true;
+      $$(".tool button", vp).forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+      dirty = true;
+    };
+    window.addEventListener("themechange", () => setMode(mode));
+    vp.querySelector(".fallback").remove(); vp.prepend(ren.domElement);
+    vp.querySelector(".tool").hidden = false; vp.querySelector(".hint").hidden = false;
+    vp.classList.add("live"); vp.tabIndex = 0;
+    vp.setAttribute("aria-label", "3D model příruby s nákružkem. Otáčíte tažením nebo šipkami, zobrazení přepnete tlačítky Model, Hrany a Řez.");
+    vp.querySelector(".tool").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
+    let drag = null, idle = 0;
+    vp.addEventListener("pointerdown", e => { if (e.target.closest(".tool") || e.button > 0) return; drag = { x: e.clientX, y: e.clientY }; try { vp.setPointerCapture(e.pointerId); } catch (er) {} });
+    vp.addEventListener("pointermove", e => { if (!drag) return; pivot.rotation.y += (e.clientX - drag.x) * .01; pivot.rotation.x = Math.max(-.6, Math.min(1.2, pivot.rotation.x + (e.clientY - drag.y) * .006)); drag = { x: e.clientX, y: e.clientY }; idle = 0; dirty = true; });
+    const end = () => drag = null; vp.addEventListener("pointerup", end); vp.addEventListener("pointercancel", end);
+    vp.addEventListener("keydown", e => {
+      const k = { ArrowLeft: [0, -.15], ArrowRight: [0, .15], ArrowUp: [-.1, 0], ArrowDown: [.1, 0] }[e.key]; if (!k || e.target !== vp) return;
+      e.preventDefault(); pivot.rotation.x = Math.max(-.6, Math.min(1.2, pivot.rotation.x + k[0])); pivot.rotation.y += k[1]; idle = 0; dirty = true;
+    });
+    const size = () => { const w = vp.clientWidth, h = vp.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < 520 ? 380 : 300; cam.updateProjectionMatrix(); dirty = true; };
+    new ResizeObserver(size).observe(vp); size();
+    // Vykresluje jen když je prohlížeč vidět; při „omezit pohyb“ se model sám neotáčí.
+    let visible = true, raf = 0;
+    const loop = () => {
+      raf = 0; if (!visible) return;
+      if (!drag && !reduceMotion.matches && ++idle > 90) { pivot.rotation.y += .004; dirty = true; }
+      if (dirty) { ren.render(sc, cam); dirty = false; }
+      raf = requestAnimationFrame(loop);
+    };
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) loop(); }).observe(vp);
+    setMode("model"); loop();
+  };
+  if (webgl) {
+    const s = document.createElement("script");
+    s.src = "vendor/three.min.js"; s.async = true;
+    s.onload = initViewer; s.onerror = () => console.warn("three.js se nenačetl, zůstává ilustrace.");
+    document.body.appendChild(s);
+  }
+}
+</script>
+</body>
+</html>
