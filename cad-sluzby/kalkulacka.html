@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulačka ceny zakázky – 3D modely a výkresy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fa;--card:#ffffff;--ink:#121417;--mute:#5a616b;--line:#d3d8df;--field:#f1f4f7;
+  --acc:#d4261c;--acc-ink:#ffffff;--ok:#1c7c4a;--warn:#9a5b00;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.04);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){
+    --bg:#0b1d3d;--card:#0f2a57;--ink:#eef3ff;--mute:#aebbd9;--line:#2f4f86;--field:#0c2349;
+    --acc:#ff7a66;--acc-ink:#1a0d0a;--ok:#6fd39c;--warn:#ffc266;--shadow:none;color-scheme:dark;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0b1d3d;--card:#0f2a57;--ink:#eef3ff;--mute:#aebbd9;--line:#2f4f86;--field:#0c2349;
+  --acc:#ff7a66;--acc-ink:#1a0d0a;--ok:#6fd39c;--warn:#ffc266;--shadow:none;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4.5vw,40px)}
+h2{font-size:22px;margin-bottom:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px max(4vw,14px) 48px}
+header.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.lead{color:var(--mute);margin:6px 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.grid>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.card + .card{margin-top:18px}
+.sticky{position:sticky;top:14px}
+@media (max-width:860px){.sticky{position:static}}
+label{display:block;font-weight:500;margin-bottom:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media (max-width:520px){.row{grid-template-columns:1fr}.seg span{font-size:14px}}
+.field{margin-bottom:14px}
+input[type=number],input[type=text],select,textarea{
+  width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;
+  background:var(--field);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.hint{font-size:13.5px;color:var(--mute);margin-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 7px;border-radius:999px;border:1px solid var(--warn);color:var(--warn);vertical-align:middle;margin-left:6px}
+.check{display:flex;gap:8px;align-items:center;font-weight:500;min-height:32px}
+.check input{width:18px;height:18px;accent-color:var(--acc)}
+.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.inline span{flex:1 1 140px;min-width:0}
+.inline input{max-width:110px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg label{flex:1 1 0;min-width:0;margin:0;text-align:center;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;height:100%;padding:9px 4px;line-height:1.25;font-weight:500;background:var(--field);border-left:1px solid var(--line);font-size:15px}
+.seg label:first-child span{border-left:0}
+.seg input:checked + span{background:var(--acc);color:var(--acc-ink)}
+.seg input:focus-visible + span{outline:2px solid var(--acc);outline-offset:-3px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td input[type=number]{min-height:34px;padding:4px 6px;width:70px}
+tr.sel td{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.out dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0}
+.out dt{color:var(--mute)}
+.out dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.big{font:700 clamp(32px,5vw,44px)/1 "Barlow Condensed",Barlow,sans-serif;color:var(--acc);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.sub{color:var(--mute);font-size:14px;margin-bottom:14px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:5px;background:var(--acc);color:var(--acc-ink);font:600 16px Barlow,system-ui,sans-serif;cursor:pointer;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);width:auto;min-height:36px;font-size:14px;padding:0 12px}
+.status{min-height:22px;font-size:14px;margin-top:8px;color:var(--ok)}
+#fallback{display:none;margin-top:10px;min-height:180px;font:13px/1.45 ui-monospace,Consolas,monospace}
+.note{font-size:13.5px;color:var(--mute);border-left:3px solid var(--warn);padding:6px 10px;margin-top:14px;background:var(--field);border-radius:0 5px 5px 0}
+.breakdown{font-size:13.5px;color:var(--mute);margin-top:10px;font-variant-numeric:tabular-nums}
+footer{color:var(--mute);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Kalkulačka ceny zakázky</h1>
+      <p class="lead">Odhad hodin × tvoje sazba + rezerva. Všechna čísla jsou <strong>tvoje předpoklady</strong>: výchozí hodnoty jsou jen ukázkové, nejsou to údaje o trhu. Uprav je podle skutečně naměřeného času z evidence zakázek.</p>
+    </div>
+    <button class="btn ghost" id="theme" type="button" aria-label="Přepnout světlý/tmavý režim">◐ Režim</button>
+  </header>
+
+  <div class="grid">
+    <div>
+      <section class="card" aria-labelledby="h-zakl">
+        <h2 id="h-zakl">Zakázka</h2>
+        <div class="row">
+          <div>
+            <label for="rate">Hodinová sazba (Kč/h) <span class="tag">ukázková hodnota – nastav si vlastní</span></label>
+            <input type="number" id="rate" min="0" step="50" inputmode="numeric">
+          </div>
+          <div>
+            <label for="type">Typ zakázky</label>
+            <select id="type"></select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="qty">Počet kusů (dílů / výkresů)</label>
+            <input type="number" id="qty" min="1" step="1" inputmode="numeric">
+          </div>
+          <div>
+            <label for="basis">Počítat s</label>
+            <select id="basis">
+              <option value="mid">středem rozpětí hodin</option>
+              <option value="max">horní hranicí rozpětí</option>
+              <option value="min">dolní hranicí rozpětí</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="drawing"> Včetně výrobního výkresu</label>
+          <div class="hint" id="drawingHint">U typu „Výkresy z modelu“ se počítají jen hodiny výkresu.</div>
+        </div>
+
+        <div class="field">
+          <label id="l-cx">Složitost</label>
+          <div class="seg" role="radiogroup" aria-labelledby="l-cx" id="cx"></div>
+        </div>
+        <div class="field">
+          <label id="l-src">Kvalita podkladů</label>
+          <div class="seg" role="radiogroup" aria-labelledby="l-src" id="src"></div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label class="check"><input type="checkbox" id="series"> Série podobných dílů</label>
+            <div class="inline"><input type="number" id="seriesDisc" min="0" max="90" step="5" aria-label="Sleva na další kusy v %"> <span>% méně hodin na 2. a další kus</span></div>
+            <div class="hint">První kus plně, další jsou rychlejší (stejná šablona, podobná geometrie).</div>
+          </div>
+          <div>
+            <label class="check"><input type="checkbox" id="express"> Expresní termín</label>
+            <div class="inline"><input type="number" id="expressPct" min="0" max="200" step="5" aria-label="Expresní příplatek v %"> <span>% příplatek k ceně</span></div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="reserve">Rezerva na nejasnosti (%)</label>
+            <input type="number" id="reserve" min="0" max="200" step="5">
+            <div class="hint">Na dotazy, nečitelné kóty, kolo připomínek.</div>
+          </div>
+          <div>
+            <label for="overhead">Režie na zakázku (h)</label>
+            <input type="number" id="overhead" min="0" step="0.25">
+            <div class="hint">Nabídka, e-maily, export, protokol, faktura.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-presets">
+        <h2 id="h-presets">Odhad hodin na 1 kus podle typu</h2>
+        <p class="hint" style="margin-top:-6px">Výchozí rozpětí jsou <strong>ukázkové předpoklady pro střední složitost a dobré podklady</strong>. Přepiš je podle svých skutečných časů. Ukládají se v tomto prohlížeči.</p>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Typ</th><th>Model od</th><th>do</th><th>Výkres od</th><th>do</th></tr></thead>
+            <tbody id="presetBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost" type="button" id="resetPresets">Obnovit výchozí odhady</button>
+          <button class="btn ghost" type="button" id="resetAll">Obnovit vše</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sticky">
+      <section class="card out" aria-labelledby="h-out" aria-live="polite">
+        <h2 id="h-out">Výsledek</h2>
+        <div class="sub">Doporučená cena (zaokrouhleno nahoru na stovky)</div>
+        <div class="big" id="oRound">–</div>
+        <div class="sub">Nejsem plátce DPH – cena je konečná.</div>
+        <dl>
+          <dt>Odhad hodin (bez rezervy)</dt><dd id="oHoursBase">–</dd>
+          <dt>Odhad hodin (s rezervou)</dt><dd id="oHours">–</dd>
+          <dt>Cena bez zaokrouhlení</dt><dd id="oRaw">–</dd>
+          <dt>Efektivní sazba při odhadu bez rezervy</dt><dd id="oEffBase">–</dd>
+          <dt>Efektivní sazba, když spotřebuješ celou rezervu</dt><dd id="oEff">–</dd>
+        </dl>
+        <div class="breakdown" id="breakdown"></div>
+        <hr>
+        <div class="field">
+          <label for="subject">Předmět pro nabídku (volitelné)</label>
+          <input type="text" id="subject" placeholder="např. Digitalizace 5 výkresů hřídelí">
+        </div>
+        <button class="btn" type="button" id="copy">Zkopírovat do nabídky</button>
+        <div class="status" id="status" role="status"></div>
+        <textarea id="fallback" readonly aria-label="Text k ručnímu zkopírování"></textarea>
+        <div class="note">Kalkulačka jen počítá s tím, co zadáš. Neříká, kolik se na trhu platí. Sazbu si ověř sám (poptávky na platformách, ceníky konkurence, rozhovor s dílnami) a po každé zakázce porovnej odhad se skutečným časem v <em>evidence.xlsx</em>.</div>
+      </section>
+    </aside>
+  </div>
+  <footer>Funguje offline. Nastavení se ukládá jen v tomto prohlížeči (localStorage).</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "cad-kalkulacka-v1";
+
+  // Ukázkové předpoklady (hodiny na 1 kus, střední složitost, dobré podklady). Nejsou to údaje o trhu.
+  var DEFAULT_PRESETS = [
+    {id:"digi",  name:"Digitalizace výkresu (papír → 3D)", mMin:0.5, mMax:1.5, dMin:0.5, dMax:1.0},
+    {id:"vzor",  name:"Díl podle vzoru (měření)",         mMin:1.0, mMax:2.5, dMin:0.5, dMax:1.5},
+    {id:"plech", name:"Plechový díl + DXF rozvin",        mMin:0.5, mMax:1.5, dMin:0.5, dMax:1.0},
+    {id:"svar",  name:"Svařenec (s kusovníkem)",          mMin:2.0, mMax:5.0, dMin:1.5, dMax:3.0},
+    {id:"sest",  name:"Sestava (malá, do cca 10 dílů)",   mMin:4.0, mMax:10.0, dMin:2.0, dMax:5.0},
+    {id:"vykr",  name:"Výkresy z modelu zákazníka",       mMin:0,   mMax:0,   dMin:0.5, dMax:1.5},
+    {id:"stl",   name:"STL → STEP (přemodelování)",       mMin:1.0, mMax:4.0, dMin:0.5, dMax:1.0}
+  ];
+  var CX = [
+    {v:0.75, t:"Jednoduchý ×0,75"},
+    {v:1.0,  t:"Střední ×1"},
+    {v:1.5,  t:"Složitý ×1,5"}
+  ];
+  var SRC = [
+    {v:1.0, t:"Dobré ×1"},
+    {v:1.2, t:"Průměrné ×1,2"},
+    {v:1.5, t:"Špatné ×1,5"}
+  ];
+  var DEFAULTS = {
+    rate: 600,          // ukázková hodnota – nastav si vlastní
+    type: "digi", qty: 1, basis: "mid", drawing: true,
+    cx: 1.0, src: 1.0, series: false, seriesDisc: 25,
+    express: false, expressPct: 30, reserve: 15, overhead: 0.5, subject: "",
+    presets: null
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function num(el, fallback){ var v = parseFloat(String(el.value).replace(",", ".")); return isFinite(v) ? v : fallback; }
+  function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+  var fmtKc = new Intl.NumberFormat("cs-CZ", {maximumFractionDigits:0});
+  var fmtH = new Intl.NumberFormat("cs-CZ", {minimumFractionDigits:1, maximumFractionDigits:1});
+  function kc(v){ return fmtKc.format(Math.round(v)) + " Kč"; }
+  function h(v){ return fmtH.format(v) + " h"; }
+
+  var state = clone(DEFAULTS);
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") { for (var k in DEFAULTS) if (k in saved) state[k] = saved[k]; }
+  } catch(e) { /* localStorage nedostupné – pokračuj s výchozími */ }
+  if (!Array.isArray(state.presets) || state.presets.length !== DEFAULT_PRESETS.length) state.presets = clone(DEFAULT_PRESETS);
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+  // --- UI build ---
+  function buildSeg(container, name, items, current){
+    container.innerHTML = "";
+    items.forEach(function(it){
+      var lab = document.createElement("label");
+      var inp = document.createElement("input");
+      inp.type = "radio"; inp.name = name; inp.value = it.v; inp.checked = Math.abs(it.v - current) < 1e-9;
+      var sp = document.createElement("span"); sp.textContent = it.t;
+      lab.appendChild(inp); lab.appendChild(sp); container.appendChild(lab);
+    });
+  }
+  function buildTypes(){
+    var sel = $("type"); sel.innerHTML = "";
+    state.presets.forEach(function(p){
+      var o = document.createElement("option"); o.value = p.id; o.textContent = p.name; sel.appendChild(o);
+    });
+    sel.value = state.type;
+  }
+  function buildPresetTable(){
+    var tb = $("presetBody"); tb.innerHTML = "";
+    state.presets.forEach(function(p, i){
+      var tr = document.createElement("tr"); tr.dataset.id = p.id;
+      var td = document.createElement("td"); td.textContent = p.name; tr.appendChild(td);
+      ["mMin","mMax","dMin","dMax"].forEach(function(f){
+        var c = document.createElement("td"); var inp = document.createElement("input");
+        inp.type = "number"; inp.min = "0"; inp.step = "0.25"; inp.value = p[f];
+        inp.setAttribute("aria-label", p.name + " – " + ({mMin:"model od",mMax:"model do",dMin:"výkres od",dMax:"výkres do"})[f] + " (h)");
+        inp.addEventListener("input", function(){ state.presets[i][f] = Math.max(0, num(inp, 0)); update(); });
+        c.appendChild(inp); tr.appendChild(c);
+      });
+      tb.appendChild(tr);
+    });
+  }
+  function fillInputs(){
+    $("rate").value = state.rate; $("qty").value = state.qty; $("basis").value = state.basis;
+    $("drawing").checked = !!state.drawing; $("series").checked = !!state.series;
+    $("seriesDisc").value = state.seriesDisc; $("express").checked = !!state.express;
+    $("expressPct").value = state.expressPct; $("reserve").value = state.reserve;
+    $("overhead").value = state.overhead; $("subject").value = state.subject || "";
+    buildTypes(); buildSeg($("cx"), "cx", CX, state.cx); buildSeg($("src"), "src", SRC, state.src); buildPresetTable();
+  }
+
+  function readInputs(){
+    state.rate = Math.max(0, num($("rate"), 0));
+    state.type = $("type").value;
+    state.qty = Math.max(1, Math.round(num($("qty"), 1)));
+    state.basis = $("basis").value;
+    state.drawing = $("drawing").checked;
+    state.series = $("series").checked;
+    state.seriesDisc = clamp(num($("seriesDisc"), 0), 0, 90);
+    state.express = $("express").checked;
+    state.expressPct = clamp(num($("expressPct"), 0), 0, 200);
+    state.reserve = clamp(num($("reserve"), 0), 0, 200);
+    state.overhead = Math.max(0, num($("overhead"), 0));
+    state.subject = $("subject").value;
+    var cx = document.querySelector("input[name=cx]:checked"); if (cx) state.cx = parseFloat(cx.value);
+    var src = document.querySelector("input[name=src]:checked"); if (src) state.src = parseFloat(src.value);
+  }
+
+  function pick(lo, hi, basis){
+    var a = Math.min(lo, hi), b = Math.max(lo, hi);
+    return basis === "min" ? a : basis === "max" ? b : (a + b) / 2;
+  }
+
+  function compute(){
+    var p = state.presets.filter(function(x){ return x.id === state.type; })[0] || state.presets[0];
+    var drawingOnly = p.id === "vykr";
+    var model = pick(p.mMin, p.mMax, state.basis);
+    var draw = (state.drawing || drawingOnly) ? pick(p.dMin, p.dMax, state.basis) : 0;
+    var perPiece = (model + draw) * state.cx * state.src;
+    var n = state.qty;
+    var pieceFactor = (state.series && n > 1) ? 1 + (n - 1) * (1 - state.seriesDisc / 100) : n;
+    var work = perPiece * pieceFactor;
+    var base = work + state.overhead;
+    var withRes = base * (1 + state.reserve / 100);
+    var raw = withRes * state.rate * (state.express ? 1 + state.expressPct / 100 : 1);
+    var rounded = Math.ceil(raw / 100) * 100;
+    return {p:p, drawingOnly:drawingOnly, model:model, draw:draw, perPiece:perPiece, pieceFactor:pieceFactor,
+            work:work, base:base, withRes:withRes, raw:raw, rounded:rounded,
+            effBase: base > 0 ? rounded / base : 0, eff: withRes > 0 ? rounded / withRes : 0};
+  }
+
+  function cxLabel(v){ var m = CX.filter(function(x){return Math.abs(x.v-v)<1e-9;})[0]; return m ? m.t.split(" ")[0].toLowerCase() : String(v); }
+  function srcLabel(v){ var m = SRC.filter(function(x){return Math.abs(x.v-v)<1e-9;})[0]; return m ? m.t.split(" ")[0].toLowerCase() : String(v); }
+
+  var last = null;
+  function update(){
+    readInputs();
+    var r = compute(); last = r;
+    $("drawing").disabled = r.drawingOnly;
+    $("drawingHint").style.display = r.drawingOnly ? "block" : "none";
+    $("seriesDisc").disabled = !state.series; $("expressPct").disabled = !state.express;
+    Array.prototype.forEach.call(document.querySelectorAll("#presetBody tr"), function(tr){ tr.classList.toggle("sel", tr.dataset.id === state.type); });
+
+    $("oRound").textContent = kc(r.rounded);
+    $("oHoursBase").textContent = h(r.base);
+    $("oHours").textContent = h(r.withRes);
+    $("oRaw").textContent = kc(r.raw);
+    $("oEffBase").textContent = r.base > 0 ? kc(r.effBase) + "/h" : "–";
+    $("oEff").textContent = r.withRes > 0 ? kc(r.eff) + "/h" : "–";
+    $("breakdown").textContent =
+      "1 kus: (model " + fmtH.format(r.model) + " + výkres " + fmtH.format(r.draw) + ") × " +
+      String(state.cx).replace(".", ",") + " × " + String(state.src).replace(".", ",") + " = " + h(r.perPiece) +
+      " · kusy: × " + fmtH.format(r.pieceFactor) +
+      " · režie + " + h(state.overhead) +
+      " · rezerva + " + state.reserve + " %" +
+      (state.express ? " · expres + " + state.expressPct + " %" : "");
+    save();
+  }
+
+  function offerText(){
+    var r = last || compute();
+    var subj = (state.subject || "").trim() || r.p.name;
+    var outputs = r.drawingOnly ? "výrobní výkres" : (state.drawing ? "3D model + výrobní výkres" : "3D model");
+    var lines = [
+      "Předmět: " + subj,
+      "Rozsah: " + state.qty + " × " + r.p.name.toLowerCase() + " (" + outputs + ")",
+      "Složitost: " + cxLabel(state.cx) + ", podklady: " + srcLabel(state.src) +
+        (state.series && state.qty > 1 ? ", série podobných dílů" : ""),
+      state.express ? "Expresní termín: ano" : null,
+      "Cena celkem (pevná cena): " + kc(r.rounded),
+      "Nejsem plátce DPH, k ceně se DPH nepřipočítává.",
+      "V ceně: [2] kola připomínek. Termín: [N] pracovních dní od kompletních podkladů.",
+      "",
+      "[Interní, do nabídky nekopírovat: odhad " + fmtH.format(r.base) + "–" + fmtH.format(r.withRes) +
+        " h, sazba " + kc(state.rate) + "/h, efektivně " + fmtKc.format(Math.round(r.eff)) + "–" + kc(r.effBase) + "/h]"
+    ];
+    return lines.filter(function(l){ return l !== null; }).join("\n");
+  }
+
+  function showFallback(text){
+    var ta = $("fallback"); ta.value = text; ta.style.display = "block"; ta.focus(); ta.select();
+    $("status").textContent = "Automatické kopírování nejde. Text je označený – zkopíruj ho Ctrl+C (na mobilu podržením).";
+  }
+
+  $("copy").addEventListener("click", function(){
+    var text = offerText();
+    $("fallback").style.display = "none";
+    try {
+      if (navigator.clipboard && window.isSecureContext !== false) {
+        var done = false;
+        var timer = setTimeout(function(){ if (!done) { done = true; showFallback(text); } }, 1500);
+        navigator.clipboard.writeText(text).then(function(){
+          if (done) return; done = true; clearTimeout(timer);
+          $("status").textContent = "Zkopírováno. Vlož do nabídky a doplň [hranaté závorky].";
+        }, function(){ if (done) return; done = true; clearTimeout(timer); showFallback(text); });
+      } else { showFallback(text); }
+    } catch(e) { showFallback(text); }
+  });
+
+  document.addEventListener("input", function(e){ if (e.target.closest && !e.target.closest("#presetBody") && e.target.id !== "fallback") update(); });
+  document.addEventListener("change", function(e){ if (e.target.closest && !e.target.closest("#presetBody") && e.target.id !== "fallback") update(); });
+
+  $("resetPresets").addEventListener("click", function(){ state.presets = clone(DEFAULT_PRESETS); buildPresetTable(); update(); });
+  $("resetAll").addEventListener("click", function(){
+    state = clone(DEFAULTS); state.presets = clone(DEFAULT_PRESETS); fillInputs(); update();
+  });
+
+  // Theme toggle
+  var root = document.documentElement;
+  try { var th = localStorage.getItem(KEY + "-theme"); if (th === "light" || th === "dark") root.dataset.theme = th; } catch(e) {}
+  $("theme").addEventListener("click", function(){
+    var isDark = root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = isDark ? "light" : "dark";
+    try { localStorage.setItem(KEY + "-theme", root.dataset.theme); } catch(e) {}
+  });
+
+  fillInputs();
+  update();
+})();
+</script>
+</body>
+</html>
