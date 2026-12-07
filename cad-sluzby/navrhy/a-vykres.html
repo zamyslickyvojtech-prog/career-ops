@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návrh A: výkresový list</title>
+<meta name="description" content="3D modely a výrobní výkresy z papírových výkresů, skic i fyzických dílů. STEP, DXF, PDF. Cenová nabídka do 24 hodin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineer's own small practice, precise and calm
+   IDEA a technical drawing sheet: frame, centre lines, dimensions, title block, parts list
+   PICTURE a flange drawn in 2D front view turning into its shaded 3D model, inside a sheet with a title block
+   COLOUR drawing-paper white, ink black, red pencil accent; at night a blueprint
+   TYPE Barlow Condensed (technical lettering) + Barlow
+   LAYOUT title across the top, the sheet full width beneath; services as a parts list; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c2a5c);--ink:light-dark(#121417,#eef3ff);--mute:light-dark(#575d66,#b5c3e3);--line:light-dark(#c9ced6,#3c5c95);--grid:light-dark(#eef1f5,#123470);--acc:light-dark(#d4261c,#ff7a66);--part:light-dark(#dfe5ec,#2b4f8e);--partd:light-dark(#9aa6b4,#163a78);--partl:light-dark(#f6f8fa,#5577b5);--field:light-dark(#f4f6f8,#0f3169)}
+:root{--m1:light-dark(#f3f5f8,#6f8fca);--m2:light-dark(#bcc5cf,#3f63a6);--m3:light-dark(#5d6775,#0d2550);--ln:var(--ink);--tx:var(--ink);--ac:var(--acc)}
+.line{--m1:var(--bg);--m2:var(--bg);--m3:var(--ink)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:20px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.alt{background:var(--field);border-block:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.brand{font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;margin-right:auto}
+.brand b{color:var(--acc)}
+.nav a.l{text-decoration:none;font-weight:500;padding:8px 0}
+.nav a.l:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--acc);color:#fff;border:0;border-radius:3px;font:600 17px Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.lead{font-size:19px;color:var(--mute);max-width:56ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.sheet{border:2px solid var(--ink);padding:10px;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.sheet-in{border:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tb{border-left:1px solid var(--ink);display:grid;align-content:end;background:var(--bg)}
+.tb div{border-top:1px solid var(--ink);padding:8px 12px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;font-size:15px}
+.tb div:first-child{border-top:0}
+.tb span{color:var(--mute)}
+.tb strong{font-weight:600}
+.tb .nm{display:block;font:700 24px "Barlow Condensed",sans-serif;padding:12px;border-bottom:1px solid var(--ink)}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:d 2.2s ease-out forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.bom{width:100%;border-collapse:collapse;border:2px solid var(--ink);background:var(--bg)}
+.bom th,.bom td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.bom thead th{font:600 16px "Barlow Condensed",sans-serif;border-bottom:2px solid var(--ink);background:var(--field)}
+.bom td:first-child{font:700 22px "Barlow Condensed",sans-serif;color:var(--acc);width:3.5em}
+.bom td strong{display:block;font-size:18px}
+.bom .fmt{white-space:nowrap;color:var(--mute);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border:1.5px solid var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.card .im{aspect-ratio:16/10;border-bottom:1px solid var(--ink);background:var(--field);display:grid;place-items:center;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .im svg{width:70%;height:80%}
+.card .bd{padding:14px 16px 16px}
+.card .bd p{color:var(--mute);font-size:15px;margin:6px 0 0}
+.ba{position:relative;aspect-ratio:16/10;border-bottom:1px solid var(--ink);background:var(--bg);overflow:hidden;--x:50%}
+.ba .lay{position:absolute;inset:0;padding:10px}
+.ba .bef{clip-path:inset(0 calc(100% - var(--x)) 0 0);background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+.ba .aft{background:var(--field)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--acc);pointer-events:none}
+.ba .bar::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lb{position:absolute;bottom:8px;font:600 13px Barlow,sans-serif;background:var(--bg);border:1px solid var(--ink);padding:1px 8px;pointer-events:none}
+.ba .lb.l{left:8px}.ba .lb.r{right:8px}
+.ba input:focus-visible~.bar::after{outline:3px solid var(--ink)}
+.tag{font-size:14px;font-weight:600;color:var(--acc)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.step{padding:18px 20px 4px 0;position:relative}
+.step::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.step b{display:block;font:600 22px "Barlow Condensed",sans-serif;margin-bottom:6px}
+.step p{color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px;padding:0;list-style:none}
+.chips li{border:1px solid var(--ink);padding:4px 10px;font-weight:600;font-size:15px;white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px}
+details p{margin-top:8px;color:var(--mute)}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+input,textarea,select{width:100%;font:16px Barlow,sans-serif;padding:11px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.msg{border-left:4px solid var(--acc);padding:10px 14px;background:var(--field);display:none}
+.msg.on{display:block}
+.contact dt{color:var(--mute);font-size:15px}
+.contact dd{margin:0 0 14px;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+footer{border-top:2px solid var(--ink);padding:24px max(5vw,16px);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:900px){.sheet-in{grid-template-columns:minmax(0,1fr)}.tb{border-left:0;border-top:1px solid var(--ink)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.hero-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav a.l{display:none}.fig{min-height:240px}.cards,.two,.row2,.steps{grid-template-columns:minmax(0,1fr)}.bom thead{display:none}.bom tr{display:grid;grid-template-columns:3em minmax(0,1fr);border-bottom:1px solid var(--line)}.bom td{border:0;padding:8px 10px}.bom td:first-child{grid-row:span 2}.bom .fmt{white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav wrap" aria-label="Hlavní menu">
+    <a class="brand" href="#top">3D<b>/</b>výkres <span class="js-name-short"></span></a>
+    <a class="l" href="#sluzby">Služby</a>
+    <a class="l" href="#portfolio">Ukázky</a>
+    <a class="l" href="#postup">Jak to funguje</a>
+    <a class="l" href="#faq">Otázky</a>
+    <a class="btn" href="#kontakt">Poslat výkres</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Z papírového výkresu, skici nebo starého dílu přesný 3D model a výrobní dokumentace</h1>
+      </div>
+      <div>
+        <p class="lead">Pošlete sken, fotku nebo díl. Dostanete model ve formátu STEP, výkres podle norem a DXF pro laser. Cenu znáte předem, nabídku do 24 hodin.</p>
+        <div class="ctas"><a class="btn" href="#kontakt">Poslat výkres k nacenění</a><a class="btn ghost" href="#portfolio">Ukázky práce</a></div>
+      </div>
+    </div>
+
+    <div class="sheet" role="img" aria-label="Technický výkres příruby vlevo a její 3D model vpravo">
+      <div class="sheet-in">
+        <div class="fig">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="var(--partd)"/><stop offset=".45" stop-color="var(--part)"/><stop offset="1" stop-color="var(--partd)"/></linearGradient>
+              <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--partl)"/><stop offset="1" stop-color="var(--part)"/></linearGradient>
+              <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="var(--ink)"/></marker>
+            </defs>
+            <g fill="none" stroke="var(--ink)" stroke-width="2">
+              <circle class="draw" cx="160" cy="210" r="95"/>
+              <circle class="draw" cx="160" cy="210" r="47.5"/>
+              <path class="draw" d="M150.5 178.8 L150.5 173.4 L169.5 173.4 L169.5 178.8 A31.6 31.6 0 1 1 150.5 178.8"/>
+              <circle class="draw" cx="210.2" cy="159.8" r="8.7"/><circle class="draw" cx="109.8" cy="159.8" r="8.7"/>
+              <circle class="draw" cx="109.8" cy="260.2" r="8.7"/><circle class="draw" cx="210.2" cy="260.2" r="8.7"/>
+            </g>
+            <g stroke="var(--acc)" stroke-width="1" stroke-dasharray="14 4 2 4" fill="none">
+              <path d="M50 210 H270 M160 100 V320"/>
+              <circle cx="160" cy="210" r="71"/>
+            </g>
+            <g stroke="var(--ink)" stroke-width="1" fill="none">
+              <path d="M65 205 V78 M255 205 V78"/>
+              <path d="M65 88 H255" marker-start="url(#ar)" marker-end="url(#ar)"/>
+              <path d="M216 153 L262 112 H318"/>
+            </g>
+            <g fill="var(--ink)" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="600">
+              <text x="160" y="80" text-anchor="middle">Ø120</text>
+              <text x="266" y="105">4× Ø11</text>
+              <text x="160" y="362" text-anchor="middle" font-size="18" font-weight="500" fill="var(--mute)">Podklad: výkres / skica</text>
+              <text x="472" y="362" text-anchor="middle" font-size="18" font-weight="500" fill="var(--mute)">Výstup: 3D model STEP</text>
+            </g>
+            <path d="M296 214 H352" stroke="var(--acc)" stroke-width="4" marker-end="url(#ar)" fill="none"/>
+            <g stroke="var(--ink)" stroke-width="1.5">
+              <path d="M372 222 V244 A100 42 0 0 0 572 244 V222 A100 42 0 0 1 372 222 Z" fill="url(#gs)"/>
+              <ellipse cx="472" cy="222" rx="100" ry="42" fill="url(#gt)"/>
+              <ellipse cx="419" cy="199.7" rx="8.5" ry="3.6" fill="var(--partd)"/>
+              <ellipse cx="525" cy="199.7" rx="8.5" ry="3.6" fill="var(--partd)"/>
+              <ellipse cx="419" cy="244.3" rx="8.5" ry="3.6" fill="var(--partd)"/>
+              <ellipse cx="525" cy="244.3" rx="8.5" ry="3.6" fill="var(--partd)"/>
+              <path d="M428 172 V222 A44 18 0 0 0 516 222 V172 Z" fill="url(#gs)"/>
+              <ellipse cx="472" cy="172" rx="44" ry="18" fill="var(--partl)"/>
+              <ellipse cx="472" cy="172" rx="28" ry="11.5" fill="var(--partd)"/>
+              <path d="M466 160.6 V156 H478 V160.6" fill="var(--partd)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="tb">
+          <span class="nm js-name">Jméno Příjmení</span>
+          <div><span>Zakázka</span><strong>3D model + výrobní výkres</strong></div>
+          <div><span>Formáty</span><strong>STEP, IGES, DXF, DWG, PDF, STL</strong></div>
+          <div><span>Normy</span><strong>ČSN EN ISO 128, 129-1, 1101</strong></div>
+          <div><span>Nabídka</span><strong>do 24 hodin, pevná cena</strong></div>
+          <div><span>Oblast</span><strong class="js-region">Plzeňský a Ústecký kraj</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sluzby">
+  <div class="wrap">
+    <h2>Služby</h2>
+    <table class="bom">
+      <thead><tr><th>Poz.</th><th>Služba</th><th>Co dodám</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Digitalizace starých výkresů</strong>Papírový nebo naskenovaný výkres převedu na 3D model a nový výkres, který jde rovnou do výroby.</td><td class="fmt">STEP, PDF, DWG</td></tr>
+        <tr><td>2</td><td><strong>Náhradní díl podle vzoru</strong>Díl, ke kterému už výkres nikdo nemá, změřím, vymodeluji a připravím výkres pro výrobu.</td><td class="fmt">STEP, PDF</td></tr>
+        <tr><td>3</td><td><strong>Plechové díly</strong>Ohýbané díly s rozvinem a soubory pro laser a ohraňovací lis.</td><td class="fmt">DXF, STEP, PDF</td></tr>
+        <tr><td>4</td><td><strong>Svařence a rámy</strong>Výkres svařence se značkami svarů a kusovník s řeznými délkami.</td><td class="fmt">PDF, STEP</td></tr>
+        <tr><td>5</td><td><strong>Výrobní výkresy z vašeho 3D modelu</strong>Máte model, chybí dokumentace? Doplním tolerance, drsnosti a kusovník.</td><td class="fmt">PDF, DWG</td></tr>
+        <tr><td>6</td><td><strong>Převod STL na STEP</strong>Síť z 3D tisku nebo skenu převedu na čistý model, se kterým jde dál pracovat.</td><td class="fmt">STEP</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="portfolio">
+  <div class="wrap">
+    <h2>Ukázky práce</h2>
+    <div class="cards" id="cards"></div>
+    <p class="note">Posuňte jezdcem mezi výkresem a modelem. Zatím jsou tu ukázkové předlohy, nahradí je vlastní cvičné díly. Výkresy zákazníků nezveřejňuji.</p>
+  </div>
+</section>
+
+<section class="band alt" id="postup">
+  <div class="wrap">
+    <h2>Jak to funguje</h2>
+    <div class="steps">
+      <div class="step"><b>Pošlete podklady</b><p>Sken, fotku výkresu, skicu nebo fotky dílu s rozměry. Stačí e-mail.</p></div>
+      <div class="step"><b>Do 24 h cena a termín</b><p>Pevná cena za celou zakázku. Nejasnosti doptám předem.</p></div>
+      <div class="step"><b>Model a výkres</b><p>Zpracuji podle norem. Na průběh se můžete podívat v náhledu.</p></div>
+      <div class="step"><b>Předání a úpravy</b><p>Dostanete všechny soubory. Drobné úpravy po předání jsou v ceně.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="o-mne">
+  <div class="wrap two">
+    <div>
+      <h2>Proč se mnou</h2>
+      <p>Jsem vystudovaný strojař: strojní průmyslovka a strojní fakulta. Výkres pro mě není obrázek, ale návod k výrobě. Hlídám tolerance, uložení i to, jestli se díl dá rozumně vyrobit. Mám zkušenosti s Autodesk Inventor, zakázky zpracovávám ve Fusionu.</p>
+      <p>Jste malá firma nebo dílna a nepotřebujete konstruktéra na plný úvazek? Pracuji na zakázky: platíte za hotový výsledek, ne za hodiny.</p>
+    </div>
+    <div>
+      <h3>Pracuji v</h3>
+      <ul class="chips"><li>Autodesk Fusion</li><li>FreeCAD</li></ul>
+      <h3>Předávám</h3>
+      <ul class="chips"><li>STEP</li><li>IGES</li><li>DXF</li><li>DWG</li><li>PDF</li><li>STL</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap two">
+    <h2>Časté otázky</h2>
+    <div>
+      <details><summary>Kolik to stojí?</summary><p>Cena je vždy za celou zakázku a znáte ji předem. Záleží na složitosti dílu a rozsahu výkresů. Pošlete podklady a do 24 hodin máte nabídku.</p></details>
+      <details><summary>Co když mám jen fotku nebo ručně kreslenou skicu?</summary><p>To stačí, pokud jsou na ní rozměry. U fyzického dílu je nejlepší díl poslat nebo předat osobně, změřím ho sám.</p></details>
+      <details><summary>Zůstanou moje výkresy důvěrné?</summary><p>Ano. Podklady nikde nezveřejňuji a nepoužívám v portfoliu. Na přání podepíšu smlouvu o mlčenlivosti (NDA).</p></details>
+      <details><summary>Jak rychle to bude?</summary><p>Jednoduchý díl obvykle do 2–5 pracovních dnů, sestavy podle rozsahu. Termín je vždy v nabídce.</p></details>
+      <details><summary>Můžete výrobu i zajistit?</summary><p>Výrobu sám nedělám, ale dodám data připravená přesně pro vašeho dodavatele (laser, CNC, 3D tisk).</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kontakt">
+  <div class="wrap two">
+    <div>
+      <h2>Pošlete výkres k nacenění</h2>
+      <form id="f" novalidate>
+        <div class="row2">
+          <div><label for="f-name">Jméno a firma</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div><label for="f-type">Co potřebujete</label>
+          <select id="f-type" name="type">
+            <option>Digitalizace výkresu</option><option>Náhradní díl podle vzoru</option><option>Plechový díl</option><option>Svařenec / rám</option><option>Výkresy z 3D modelu</option><option>Převod STL na STEP</option><option>Něco jiného</option>
+          </select>
+        </div>
+        <div><label for="f-msg">Popis zakázky</label><textarea id="f-msg" name="msg" placeholder="Např. 12 starých výkresů hřídelí, potřebuji STEP a PDF do konce měsíce."></textarea></div>
+        <div><button class="btn" type="submit">Připravit e-mail</button></div>
+        <p class="msg" id="f-out" role="status"></p>
+      </form>
+    </div>
+    <div class="contact">
+      <h3>Kontakt</h3>
+      <dl>
+        <dt>E-mail</dt><dd><a class="js-mail" href="#">vas@email.cz</a></dd>
+        <dt>Telefon</dt><dd class="js-phone">+420 000 000 000</dd>
+        <dt>Výkresy a fotky</dt><dd style="font-weight:400;font-size:17px">Pošlete jako přílohu e-mailu. Velké soubory přes WeTransfer nebo Úschovnu.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="js-name">Jméno Příjmení</span>, 3D modelování a technická dokumentace</span>
+    <span class="js-ico">IČO doplním po založení živnosti</span>
+  </div>
+</footer>
+
+<script src="ph.js"></script>
+<script>
+{
+  // === UPRAV SI JEN TOHLE ===
+  const CONFIG = {
+    jmeno: "Jméno Příjmení",
+    email: "vas@email.cz",
+    telefon: "+420 000 000 000",
+    oblast: "Plzeňský a Ústecký kraj",
+    ico: "" // po založení živnosti, např. "12345678"
+  };
+  // Ukázky: obrázky dej do složky img/ (viz ZADANI-PORTFOLIO.md). Bez obrázku se ukáže náčrtek.
+  // Ukázky: "ph" = generovaná předloha. Až budeš mít vlastní obrázky, doplň pred:"img/01-pred.jpg", po:"img/01-po.png".
+  const UKAZKY = [
+    {tag:"Digitalizace výkresu", nazev:"Stupňovitá hřídel", popis:"Ruční výkres převedený na 3D model a nový výkres s tolerancemi.", ph:"shaft", seed:12},
+    {tag:"Díl podle vzoru", nazev:"Ozubené kolo", popis:"Změřeno ze vzorku, vymodelováno a připraveno pro výrobu.", ph:"gear", seed:3},
+    {tag:"Plechový díl", nazev:"Kotevní úhelník", popis:"Model, výkres s ohyby a rozvin ve formátu DXF pro laser.", ph:"bracket", seed:7},
+    {tag:"Digitalizace výkresu", nazev:"Příruba s nákružkem", popis:"Starý papírový výkres převedený do STEP a PDF.", ph:"flange", seed:21},
+    {tag:"Výkresy z modelu", nazev:"Hřídel převodovky", popis:"Výrobní výkres k dodanému 3D modelu.", ph:"shaft", seed:31},
+    {tag:"Díl podle vzoru", nazev:"Řetězové kolo", popis:"Náhradní díl ke staršímu stroji bez dokumentace.", ph:"gear", seed:17}
+  ];
+  // ==========================
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const lay = (u, side) => {
+    const img = side === "bef" ? u.pred : u.po;
+    if (img) return `<img src="${esc(img)}" alt="" style="width:100%;height:100%;object-fit:contain">`;
+    const kind = u.ph === "shaft" ? (side === "bef" ? "shaft-draw" : "shaft-3d") : u.ph;
+    return PH.svg(kind, u.seed);
+  };
+  document.getElementById("cards").innerHTML = UKAZKY.map((u, i) => `
+    <article class="card">
+      <div class="ba">
+        <div class="lay aft">${lay(u, "aft")}</div>
+        <div class="lay bef${u.pred ? "" : " line"}">${lay(u, "bef")}</div>
+        <span class="lb l">Výkres</span><span class="lb r">3D model</span>
+        <input type="range" min="0" max="100" value="50" id="ba-${i}" aria-label="Porovnat výkres a 3D model: ${esc(u.nazev)}">
+        <div class="bar"></div>
+      </div>
+      <div class="bd"><span class="tag">${esc(u.tag)}</span><h3>${esc(u.nazev)}</h3><p>${esc(u.popis)}</p></div>
+    </article>`).join("");
+  document.getElementById("cards").addEventListener("input", e => { if (e.target.type === "range") e.target.parentNode.style.setProperty("--x", e.target.value + "%"); });
+
+  document.querySelectorAll(".js-name").forEach(e => e.textContent = CONFIG.jmeno);
+  document.querySelectorAll(".js-region").forEach(e => e.textContent = CONFIG.oblast);
+  document.querySelectorAll(".js-phone").forEach(e => e.textContent = CONFIG.telefon);
+  document.querySelectorAll(".js-mail").forEach(e => { e.textContent = CONFIG.email; e.href = "mailto:" + CONFIG.email; });
+  document.querySelectorAll(".js-ico").forEach(e => e.textContent = CONFIG.ico ? "IČO: " + CONFIG.ico : "");
+
+  const f = document.getElementById("f"), out = document.getElementById("f-out");
+  f.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    if (!v("f-name") || !v("f-mail")) { out.textContent = "Vyplňte prosím jméno a e-mail."; out.classList.add("on"); return; }
+    const subj = "Poptávka: " + v("f-type");
+    const body = v("f-msg") + "\n\n" + v("f-name") + "\n" + v("f-mail");
+    const link = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    out.textContent = "Otevírám e-mail. Přiložte k němu výkresy nebo fotky. Pokud se e-mail neotevřel, napište přímo na " + CONFIG.email + ".";
+    out.classList.add("on");
+    location.href = link;
+  });
+}
+</script>
+</body>
+</html>

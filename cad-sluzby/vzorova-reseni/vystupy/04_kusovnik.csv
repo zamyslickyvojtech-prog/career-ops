@@ -1,0 +1,10 @@
+# VZOROVE RESENI PRO KONTROLU - NEPOUZIVAT DO PORTFOLIA
+poz;nazev;polotovar;material;ks;rezna_delka_mm;rez;delka_celkem_mm;hmotnost_celkem_kg
+1;Horní rám – podélník;jekl 40×40×3;S235JRH;2;600;pokos 45°/45° (vnější délka);1200;3.90
+2;Horní rám – příčník;jekl 40×40×3;S235JRH;2;400;pokos 45°/45° (vnější délka);800;2.51
+3;Noha;jekl 40×40×3;S235JRH;4;702;90°/90°;2808;9.79
+4;Výztuha podélná;jekl 30×30×2,5;S235JRH;2;520;90°/90°;1040;2.25
+5;Výztuha příčná;jekl 30×30×2,5;S235JRH;2;320;90°/90°;640;1.38
+6;Patka;plech P8 60×60, díra Ø12;S235JR;4;;pálit/stříhat;;0.88
+;SOUCET jekl 40×40×3;;;;;;4808;
+;SOUCET jekl 30×30×2,5;;;;;;1680;
