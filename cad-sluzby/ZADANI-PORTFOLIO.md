@@ -88,7 +88,7 @@ Najdi doma, v garáži nebo na kole reálný kovový nebo plastový díl středn
 | Rozměr | 600 × 400 × 750 (d × š × v) |
 | Nohy a horní rám | jekl 40×40×3 (S235JRH) |
 | Výztuhy | jekl 30×30×2,5, 150 mm nad zemí, dokola |
-| Patky | 4× plech 60×60×8, každá s dírou Ø12 pro kotvení |
+| Patky | 4× plech 120×120×8, každá se 2 dírami Ø12 pro kotvení, úhlopříčně v roztečích ±45 mm od středu (mimo jekl, aby šel šroub prostrčit) |
 | Horní rám | 4× díra Ø9 pro přišroubování stroje |
 | Svary | koutové a3 dokola, horní rám na tupo nebo pokosem 45°, rozhodni a zdůvodni |
 

@@ -1,5 +1,7 @@
 # Firmy k oslovení: Plzeňský a Ústecký kraj
 
+> Rozšířený seznam se 103 firmami a doporučeným pořadím oslovování je v [`FIRMY-rozsirene.md`](FIRMY-rozsirene.md).
+
 První várka z veřejných katalogů (firmy.cz, zivefirmy.cz, ceskestavby.cz, CzechTrade), stav k 12/2026. Odkaz „zdroj“ vede na stránku katalogu, kde jsem firmu našel. **Nic z toho není ověřené.** Před oslovením se podívej na web firmy, jestli ještě funguje a co dělá. U živnostníků piš jen na firemní kontakt z jejich webu nebo katalogu.
 
 ## Komu psát nejdřív (podle pravděpodobnosti zakázky)
@@ -16,7 +18,7 @@ První várka z veřejných katalogů (firmy.cz, zivefirmy.cz, ceskestavby.cz, C
 | PMK-Engineering | Plzeň-Bolevec | konstrukce: automotive, strojírenství | [firmy.cz](https://en.firmy.cz/Trades-and-services/Mechanical-engineering/Mechanical-engineering-projects/kraj-plzensky/plzen-sever/1463-tremosna) |
 | Konplan s.r.o. | Plzeň | projekty výrobních linek, roste (nové kanceláře 2026) | [firmy.cz](https://en.firmy.cz/Trades-and-services/Mechanical-engineering/Mechanical-engineering-projects/kraj-plzensky/plzen-mesto/4831-chvalenice) |
 | Kreslička, konstrukční strojírenská kancelář | Plzeňský kraj | malá kancelář | [firmy.cz](https://en.firmy.cz/Trades-and-services/Mechanical-engineering/Mechanical-engineering-projects/kraj-plzensky/plzen-sever/1412-ceska-briza) |
-| Konstrukční kancelář Ing. Jan Vokřap | Plzeňský kraj | přípravky, svařence, výkresy, 150 zákazníků | [firmy.cz](https://en.firmy.cz/Trades-and-services/Mechanical-engineering/Mechanical-engineering-projects/kraj-plzensky/klatovy/1342-susice) |
+| Konstrukční kancelář Ing. Jan Vokřap | Plzeňský kraj | přípravky, svařence, výkresy | [firmy.cz](https://en.firmy.cz/Trades-and-services/Mechanical-engineering/Mechanical-engineering-projects/kraj-plzensky/klatovy/1342-susice) |
 | PCC | Plzeň-Skvrňany | CNC a zakázková konstrukce, prototypy, 3D měření | [firmy.cz](https://en.firmy.cz/tag/cnc-obrabeni/Trades-and-services/Trades/Machining/kraj-plzensky) |
 | chps s.r.o. | Chomutov | jednoúčelové stroje a výrobní linky | [CzechTrade](https://exporters.czechtrade.gov.cz/chps-s-r-o) |
 | Castle Engineering s.r.o. | Chomutov | strojírenství, CNC obrábění | [firmy.cz](https://en.firmy.cz/Trades-and-services/Mechanical-engineering/kraj-ustecky) |
@@ -45,7 +47,7 @@ Dalších zhruba 145 firem z oboru obrábění v Ústeckém kraji je v [katalogu
 
 | Firma | Místo | Poznámka | Zdroj |
 |---|---|---|---|
-| Kovo-Plazma s.r.o. | Chomutov | laser TRUMPF, CNC ohraňování, svařence | [firmy.cz](https://en.firmy.cz/Trades-and-services/Mechanical-engineering/kraj-ustecky) |
+| Kovo-Plazma s.r.o. | Chomutov? (jeden katalog uvádí Modřice, ověřit) | laser TRUMPF, CNC ohraňování, svařence | [firmy.cz](https://en.firmy.cz/Trades-and-services/Mechanical-engineering/kraj-ustecky) |
 | 3D-Lasertec | Domažlice | laser | [firmy.cz](https://en.firmy.cz/Trades-and-services/Trades/Metal-fabrication/kraj-plzensky/domazlice) |
 | N-Laser | Most-Vtelno | laserové řezání a gravírování | [firmy.cz](https://en.firmy.cz/tag/rezani-laserem/kraj-ustecky/litomerice) |
 
@@ -59,7 +61,7 @@ Dalších zhruba 145 firem z oboru obrábění v Ústeckém kraji je v [katalogu
 | AWELD | Rokycany | [firmy.cz](https://en.firmy.cz/Trades-and-services/Trades/Machining/kraj-plzensky/rokycany) |
 | Kovovýroba Emanuel Volf | Klatovy | [zivefirmy.cz](https://www.zivefirmy.cz/?cz=524&loc=10000043) |
 | Zámečnictví a kovovýroba Marek Ryneš | Horní Kozolupy (Tachovsko) | [zivefirmy.cz](https://www.zivefirmy.cz/?cz=524&loc=10000043) |
-| Stroje Švajcr | Toužim | [zivefirmy.cz](https://www.zivefirmy.cz/?cz=524&loc=10000043) |
+| Stroje Švajcr | Toužim (Karlovarský kraj) | [zivefirmy.cz](https://www.zivefirmy.cz/?cz=524&loc=10000043) |
 
 Další kovovýroby: [Plzeňský kraj](https://www.zivefirmy.cz/?cz=524&loc=10000043), [Ústecký kraj](https://www.zivefirmy.cz/?cz=524&loc=10000060), [Louny](https://en.firmy.cz/Trades-and-services/Trades/Metal-fabrication/kraj-ustecky/louny).
 
